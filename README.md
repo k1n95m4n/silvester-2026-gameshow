@@ -18,22 +18,22 @@ Eine festliche, elegante **Art-Déco Silvester-Gameshow** zum Jahresrückblick 2
 
 | Runde | Name | Spielmechanik |
 |---|---|---|
-| **1** | Champagner-Warm-up | Schnell-Buzzer quer durch die Jahres-Kategorien *(Nachbazzern ohne Punktabzug)* |
+| **1** | Champagner-Warm-up | Schnell-Buzzer quer durch die Jahres-Kategorien *(Nachbuzzern ohne Punktabzug, optionaler 10-Sek.-Timer)* |
 | **2** | Zeitstrahl 2026 | Geheimes Sortieren & Monats-Tipp direkt am Smartphone *(100 % automatisch)* |
 | **3** | Kino, Bühne, Welt & Elbe | 3-Hinweise-Buzzer *(300 / 200 / 100 Punkte, inkl. optionaler Links nach der Auflösung)* |
-| **4** | Zahlen des Jahres 2026 | Geheime Schätzrunde mit goldener Vergleichsskala *(100 % automatisch)* |
-| **5** | Das Mitternachts-Finale | Geheimer Punkte-Einsatz + Finalfrage → Feuerwerk-Siegerehrung *(+ Tiebreaker ohne Sport)* |
+| **4** | Zahlen des Jahres 2026 | Geheime Schätzrunde mit goldener Vergleichsskala & Ziel-Linie *(100 % automatisch)* |
+| **5** | Das Mitternachts-Finale | Geheimer Punkte-Einsatz + Finalfrage → Feuerwerk-Siegerehrung & Gala-Awards *(+ Tiebreaker ohne Sport)* |
 
 **Kategorien:** Popkultur Deutschland · Weltgeschehen & Wissenschaft · Geografie · Wichtige Hamburger Ereignisse · Kultur · Filme · Musik · Sport *(ohne Motorsport & ohne Schlager)*.
 
 ## Praktische Extras
 
-- **Steuerung vom Sofa:** Jedes Smartphone hat unten eine dezente Leiste **„TV steuern“** (`Nächster Hinweis`, `Lösung zeigen`, `Weiter →`, `Pause`) – niemand muss zum iPad aufstehen.
+- **Steuerung vom Sofa & Geheimer Schiedsrichter:** Jedes Smartphone hat unten eine dezente Leiste **„TV steuern“** (`Nächster Hinweis`, `Lösung zeigen`, `Weiter →`, `Pause`). Bei Buzzer-Fragen kann sich eine nicht-antwortende Person die Musterlösung diskret nur auf dem eigenen Handy anzeigen lassen, während das TV für Nachbuzzern spoilerfrei bleibt.
 - **Nachschenk-Pause:** Der Pause-Button blendet eine stilvolle „Zum Wohl!“-Karte ein; Punkte und Verbindungen bleiben erhalten.
-- **Live-Silvester-Countdown:** Dezente Uhr bis `00:00:00` oben rechts auf dem Fernseher – inklusive automatischem goldenem Feuerwerk zum Jahreswechsel.
-- **Web-Audio-Sounds:** Komplett synthetisch generiert (Buzzer, Gong, Ticken, Fanfare), jederzeit stummschaltbar.
-- **Couch-Modus (Offline-Fallback):** Sollte das WLAN einmal WebSocket-Verbindungen blockieren, lassen sich über **„Menü → Couch-Modus“** (oder direkt in der Lobby) alle Buzzer und Eingaben lokal auf dem iPad nutzen.
-- **Automatische Sicherung:** Spielstand und Punkte werden laufend lokal auf dem Host-iPad gespeichert.
+- **Live-Silvester-Countdown:** Dezente Uhr bis `00:00:00` oben rechts auf dem Fernseher – inklusive 10-Sekunden-Endspurt und automatischem „Prosit Neujahr 2027!“-Feuerwerk zum Jahreswechsel.
+- **Web-Audio-Sounds:** Komplett synthetisch generiert (individuelle Buzzer-Töne, Gong, Ticken, Suspense, Fanfare), jederzeit stummschaltbar.
+- **Couch-Modus (Offline-Fallback) & Host-Verwaltung:** Über **„Menü“** lassen sich der Couch-Modus, der optionale 10-Sekunden-Antwort-Timer sowie Spielernamen und Punkte jederzeit anpassen.
+- **Automatische Sicherung:** Spielstand und Punkte werden laufend lokal auf dem Host-iPad gespeichert; getrennte Smartphones verbinden sich per 1-Tap wieder unter derselben Spieler-ID.
 
 ## 1-Minuten-Check vor dem Dinner
 
