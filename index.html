@@ -428,13 +428,13 @@
       font-size: clamp(0.95rem, 1.25vw, 1.1rem);
       line-height: 1.62;
       max-width: 52ch;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
     .lobby-rounds-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
     .lobby-round-chip {
       padding: 8px 6px;
@@ -456,6 +456,76 @@
       font-weight: 600;
       color: var(--ivory);
       margin-top: 2px;
+    }
+    .lobby-edition-wrap {
+      margin-bottom: 18px;
+    }
+    .lobby-edition-label {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+    .lobby-edition-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .edition-btn {
+      appearance: none;
+      text-align: left;
+      padding: 10px 11px;
+      border: 1px solid var(--gold-hairline-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(15, 22, 36, 0.62);
+      color: var(--ivory);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .edition-btn:hover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .edition-btn.active {
+      border-color: var(--gold-light);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      box-shadow: 0 0 0 1px rgba(240, 217, 138, 0.28), 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .edition-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .edition-btn-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ivory);
+    }
+    .edition-btn.active .edition-btn-title {
+      color: var(--gold-light);
+    }
+    .edition-btn-check {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      opacity: 0;
+    }
+    .edition-btn.active .edition-btn-check {
+      opacity: 1;
+    }
+    .edition-btn-meta {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      color: var(--ivory-muted);
+      line-height: 1.25;
+    }
+    .edition-btn.active .edition-btn-meta {
+      color: var(--ivory-soft);
     }
     .lobby-actions {
       display: flex;
@@ -2611,6 +2681,9 @@
       .host-shell { padding: 10px 14px 14px; height: auto; min-height: 100dvh; max-height: none; }
       .lobby-grid { grid-template-columns: 1fr; text-align: center; }
       .lobby-desc { margin-left: auto; margin-right: auto; }
+      .lobby-edition-grid { grid-template-columns: 1fr; }
+      .edition-btn { text-align: center; }
+      .edition-btn-top { justify-content: center; }
       .lobby-actions { justify-content: center; }
       .lobby-status-line { justify-content: center; }
       .host-header { grid-template-columns: 1fr auto; }
@@ -2643,6 +2716,7 @@
       const STORAGE_HOST_KEY = 'midnight_gala_2026_host_v1';
       const STORAGE_PLAYER_KEY = 'midnight_gala_2026_player_v1';
       const STORAGE_MUTE_KEY = 'midnight_gala_2026_muted';
+      const STORAGE_HISTORY_KEY = 'midnight_gala_2026_history_v1';
       const FAIRNESS_WINDOW_MS = 120;
 
       const AVATARS = [
@@ -2714,61 +2788,93 @@
         }
       ];
 
-      const QUESTIONS = [
-        // --- RUNDE 1: CHAMPAGNER-WARM-UP (7x Schnell-Buzzer) ---
+      const EDITIONS = [
         {
-          id: 'q1', round: 1, type: 'buzzer', points: 150,
+          id: 'edition2',
+          label: 'Ausgabe 2 · Zugabe',
+          shortLabel: 'Ausgabe 2',
+          badge: 'Neu · 2026',
+          desc: '25 brandneue Fragen & neuer Tiebreaker'
+        },
+        {
+          id: 'edition1',
+          label: 'Ausgabe 1 · Premiere',
+          shortLabel: 'Ausgabe 1',
+          badge: 'Klassik',
+          desc: 'Die 25 Original-Fragen der ersten Gala'
+        },
+        {
+          id: 'mix',
+          label: 'Zufalls-Mix',
+          shortLabel: 'Zufalls-Mix',
+          badge: 'Ungespielt zuerst',
+          desc: 'Ausgewogener Mix aus allen 50 Fragen'
+        }
+      ];
+
+      const DECK_SLOTS = [
+        'r1-popkultur', 'r1-geografie', 'r1-hamburg', 'r1-kultur', 'r1-filme', 'r1-musik', 'r1-sport',
+        'r2-sort-1', 'r2-month-1', 'r2-sort-2', 'r2-month-2', 'r2-sort-3',
+        'r3-musik-intl', 'r3-film', 'r3-geo-welt', 'r3-popkultur-de', 'r3-musik-de', 'r3-hamburg',
+        'r4-sport', 'r4-geo-arch', 'r4-musik', 'r4-wiss', 'r4-hamburg', 'r4-film-kultur',
+        'r5-finale'
+      ];
+
+      const QUESTION_LIBRARY = [
+        // --- AUSGABE 1 (PREMIERE) · RUNDE 1: CHAMPAGNER-WARM-UP (7x Schnell-Buzzer) ---
+        {
+          id: 'q1', edition: 1, slot: 'r1-popkultur', round: 1, type: 'buzzer', points: 150,
           category: 'Popkultur Deutschland',
           q: 'Welcher englische Begriff für bewusst provozierende Internet-Inhalte wurde im Oktober 2026 auf der Frankfurter Buchmesse zum „Jugendwort des Jahres 2026“ gekürt?',
           answer: 'Ragebait',
           fact: 'Die Gesellschaft für deutsche Sprache (GfdS) wählte im Dezember 2026 außerdem „Anpassungskrise“ zum Wort des Jahres; die Grimmelshausen-Gesellschaft kürte erstmals „Gauckeltasche“ zum Literarischen Wort des Jahres.'
         },
         {
-          id: 'q2', round: 1, type: 'buzzer', points: 150,
+          id: 'q2', edition: 1, slot: 'r1-geografie', round: 1, type: 'buzzer', points: 150,
           category: 'Geografie & Welt',
           q: 'Welches südosteuropäische Land trat am 1. Januar 2026 als 21. Mitgliedstaat der Eurozone bei und ersetzte seine bisherige Währung Lew?',
           answer: 'Bulgarien',
           fact: 'Der bulgarische Lew war bereits seit den 1990er-Jahren fest an die D-Mark und später im Kurs 1,95583 an den Euro gekoppelt. Nach Kroatien (2023) wuchs die Eurozone damit auf 21 Staaten.'
         },
         {
-          id: 'q3', round: 1, type: 'buzzer', points: 150,
+          id: 'q3', edition: 1, slot: 'r1-hamburg', round: 1, type: 'buzzer', points: 150,
           category: 'Hamburg',
           q: '2026 stimmten die Hamburgerinnen und Hamburger in einem großen Bürgerschaftsreferendum ab – über welche internationale Großveranstaltung, die am Ende mehrheitlich abgelehnt wurde?',
           answer: 'Olympische und Paralympische Spiele (Bewerbung Hamburgs für 2036, 2040 oder 2044)',
           fact: '55,1 % stimmten mit Nein und 44,9 % mit Ja bei knapp 50 % Wahlbeteiligung – nach 2015 bereits Hamburgs zweites Nein zu einer Olympia-Bewerbung.'
         },
         {
-          id: 'q4', round: 1, type: 'buzzer', points: 150,
+          id: 'q4', edition: 1, slot: 'r1-kultur', round: 1, type: 'buzzer', points: 150,
           category: 'Kultur',
           q: 'Welche Autorin gewann im Oktober 2026 mit ihrem Roman „Die Lücken“ den Deutschen Buchpreis 2026?',
           answer: 'Shida Bazyar',
           fact: 'Shida Bazyar erhielt die Auszeichnung am 5. Oktober 2026 im Frankfurter Römer – nur drei Tage später wurde die kanadische Lyrikerin und Essayistin Anne Carson mit dem Literaturnobelpreis 2026 geehrt.'
         },
         {
-          id: 'q5', round: 1, type: 'buzzer', points: 150,
+          id: 'q5', edition: 1, slot: 'r1-filme', round: 1, type: 'buzzer', points: 150,
           category: 'Filme',
           q: 'Welcher Film von Regisseur Paul Thomas Anderson gewann bei der 98. Oscar-Verleihung 2026 im Dolby Theatre die Königskategorie „Bester Film“?',
           answer: 'One Battle After Another',
           fact: 'Bei derselben 98. Oscar-Gala holte Disneys „Zoomania 2“ (Zootopia 2) den Preis als Bester Animationsfilm.'
         },
         {
-          id: 'q6', round: 1, type: 'buzzer', points: 150,
+          id: 'q6', edition: 1, slot: 'r1-musik', round: 1, type: 'buzzer', points: 150,
           category: 'Musik',
           q: 'Beim 70. Eurovision Song Contest im Mai 2026 in der Wiener Stadthalle – welche Sängerin vertrat Deutschland mit dem Song „Fire“?',
           answer: 'Sarah Engels',
           fact: 'Sarah Engels landete im Finale mit 12 Jury-Punkten (und 0 Punkten im Televoting) auf Platz 23. Den ESC-Sieg 2026 holte Bulgarien mit „Bangaranga“ von Dara (516 Punkte).'
         },
         {
-          id: 'q7', round: 1, type: 'buzzer', points: 150,
+          id: 'q7', edition: 1, slot: 'r1-sport', round: 1, type: 'buzzer', points: 150,
           category: 'Sport',
           q: 'Welche Nationalmannschaft gewann das Finale der ersten 48er-Fußball-WM 2026 im New York New Jersey Stadium mit 1:0 nach Verlängerung gegen Titelverteidiger Argentinien?',
           answer: 'Spanien',
           fact: 'Ferran Torres erzielte das goldene Tor zu Spaniens zweitem WM-Titel. Für die DFB-Elf war die WM bereits im Sechzehntelfinale im Elfmeterschießen gegen Paraguay beendet.'
         },
 
-        // --- RUNDE 2: ZEITSTRAHL 2026 (5x Timeline) ---
+        // --- AUSGABE 1 (PREMIERE) · RUNDE 2: ZEITSTRAHL 2026 (5x Timeline) ---
         {
-          id: 'q8', round: 2, type: 'timeline_sort', maxPoints: 200,
+          id: 'q8', edition: 1, slot: 'r2-sort-1', round: 2, type: 'timeline_sort', maxPoints: 200,
           category: 'Zeitstrahl · Winter bis Sommer',
           q: 'Bringt diese vier großen Momente zwischen Winter und Hochsommer 2026 in die richtige chronologische Reihenfolge (frühestes Ereignis oben)!',
           items: [
@@ -2781,7 +2887,7 @@
           fact: 'Von den Winterspielen in Norditalien bis zum WM-Finale im Hochsommer lagen gut fünf prall gefüllte Monate.'
         },
         {
-          id: 'q9', round: 2, type: 'timeline_month', maxPoints: 200,
+          id: 'q9', edition: 1, slot: 'r2-month-1', round: 2, type: 'timeline_month', maxPoints: 200,
           category: 'Geografie & Wissenschaft',
           q: 'In welchem Monat 2026 zog erstmals seit 1999 wieder der Kernschatten einer totalen Sonnenfinsternis über das europäische Festland (u. a. Grönland, Island und Nordspanien)?',
           correctMonth: 8,
@@ -2789,7 +2895,7 @@
           fact: 'In Spanien verdunkelte sich die Sonne am 12. August 2026 kurz vor Sonnenuntergang komplett; in Deutschland war das Schauspiel als eindrucksvolle partielle Finsternis sichtbar.'
         },
         {
-          id: 'q10', round: 2, type: 'timeline_sort', maxPoints: 200,
+          id: 'q10', edition: 1, slot: 'r2-sort-2', round: 2, type: 'timeline_sort', maxPoints: 200,
           category: 'Zeitstrahl · Entertainment 2026',
           q: 'In welcher Reihenfolge fanden diese vier großen Entertainment-Momente im Jahr 2026 statt?',
           items: [
@@ -2802,7 +2908,7 @@
           fact: 'Von den Grammys im Februar bis zur großen ZDF-Samstagabendshow im Advent zog sich die Popkultur durch das gesamte Jahr.'
         },
         {
-          id: 'q11', round: 2, type: 'timeline_month', maxPoints: 200,
+          id: 'q11', edition: 1, slot: 'r2-month-2', round: 2, type: 'timeline_month', maxPoints: 200,
           category: 'Wissenschaft & Raumfahrt',
           q: 'In welchem Monat 2026 hob die bemannte Mond-Mission „Artemis II“ mit vier Astronauten (und europäisch-deutschem Servicemodul aus Bremen) vom Kennedy Space Center ab?',
           correctMonth: 4,
@@ -2810,7 +2916,7 @@
           fact: 'Reid Wiseman, Victor Glover, Christina Koch und der Kanadier Jeremy Hansen umrundeten die Mondrückseite – der erste bemannte Flug über den Erdorbit hinaus seit Apollo 17 (1972).'
         },
         {
-          id: 'q12', round: 2, type: 'timeline_sort', maxPoints: 200,
+          id: 'q12', edition: 1, slot: 'r2-sort-3', round: 2, type: 'timeline_sort', maxPoints: 200,
           category: 'Zeitstrahl · Kultur, Sport & Forschung',
           q: 'Ordnet diese vier Höhepunkte aus Kultur, Sport und Wissenschaft im Kalenderjahr 2026!',
           items: [
@@ -2823,9 +2929,9 @@
           fact: 'In Budapest verteidigte Paris Saint-Germain den Champions-League-Titel im Elfmeterschießen gegen Arsenal – geleitet vom deutschen Schiedsrichter Daniel Siebert.'
         },
 
-        // --- RUNDE 3: KINO, BÜHNE, WELT & ELBE (6x 3-Hinweise-Buzzer) ---
+        // --- AUSGABE 1 (PREMIERE) · RUNDE 3: KINO, BÜHNE, WELT & ELBE (6x 3-Hinweise-Buzzer) ---
         {
-          id: 'q13', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          id: 'q13', edition: 1, slot: 'r3-musik-intl', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
           category: 'Musik · International',
           prompt: 'Gesucht ist ein Weltstar, der das Musikjahr 2026 prägte:',
           clues: [
@@ -2841,7 +2947,7 @@
           ]
         },
         {
-          id: 'q14', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          id: 'q14', edition: 1, slot: 'r3-film', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
           category: 'Filme · Blockbuster',
           prompt: 'Gesucht ist eines der größten Kino-Epen des Jahres 2026:',
           clues: [
@@ -2856,7 +2962,7 @@
           ]
         },
         {
-          id: 'q15', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          id: 'q15', edition: 1, slot: 'r3-geo-welt', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
           category: 'Geografie & Kultur',
           prompt: 'Gesucht sind die beiden EU-Länder, die 2026 die Europäischen Kulturhauptstädte stellten:',
           clues: [
@@ -2869,7 +2975,7 @@
           mediaLinks: []
         },
         {
-          id: 'q16', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          id: 'q16', edition: 1, slot: 'r3-popkultur-de', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
           category: 'Popkultur Deutschland · TV',
           prompt: 'Gesucht ist das Moderations-Duo hinter dem großen deutschen TV-Comeback 2026:',
           clues: [
@@ -2884,7 +2990,7 @@
           ]
         },
         {
-          id: 'q17', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          id: 'q17', edition: 1, slot: 'r3-musik-de', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
           category: 'Musik · Deutschland',
           prompt: 'Gesucht ist die Band an der Spitze der offiziellen deutschen Album-Jahrescharts 2026:',
           clues: [
@@ -2900,7 +3006,7 @@
           ]
         },
         {
-          id: 'q18', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          id: 'q18', edition: 1, slot: 'r3-hamburg', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
           category: 'Hamburg & Kultur',
           prompt: 'Gesucht ist ein großes Hamburger Architektur- & Kulturprojekt an der Elbe, das 2026 intensiv diskutiert wurde:',
           clues: [
@@ -2913,53 +3019,53 @@
           mediaLinks: []
         },
 
-        // --- RUNDE 4: ZAHLEN DES JAHRES 2026 (6x geheime Schätzung) ---
+        // --- AUSGABE 1 (PREMIERE) · RUNDE 4: ZAHLEN DES JAHRES 2026 (6x geheime Schätzung) ---
         {
-          id: 'q19', round: 4, type: 'estimate',
+          id: 'q19', edition: 1, slot: 'r4-sport', round: 4, type: 'estimate',
           category: 'Sport · Winterspiele 2026',
           q: 'Wie viele Medaillen holte Team Deutschland bei den Olympischen Winterspielen 2026 in Mailand und Cortina d\'Ampezzo insgesamt (Gold + Silber + Bronze)?',
           target: 26, unit: 'Medaillen', allowDecimal: false,
           fact: 'Deutschland gewann 8× Gold, 10× Silber und 8× Bronze (Platz 5 im Medaillenspiegel). Platz 1 ging an Norwegen mit 41 Medaillen (18× Gold).'
         },
         {
-          id: 'q20', round: 4, type: 'estimate',
+          id: 'q20', edition: 1, slot: 'r4-geo-arch', round: 4, type: 'estimate',
           category: 'Geografie & Architektur',
           q: 'Im Februar 2026 wurde das Kreuz auf den zentralen Turm Jesu Christi der Sagrada Família in Barcelona gesetzt (eingeweiht im Juni zum 100. Todestag Antoni Gaudís). Wie hoch ist die nun höchste Kirche der Welt in Metern?',
           target: 172.5, unit: 'Meter', allowDecimal: true,
           fact: 'Mit exakt 172,5 Metern löste die Sagrada Família das Ulmer Münster (161,5 m) ab – blieb aber bewusst knapp unter Barcelonas Hausberg Montjuïc, wie Gaudí es wollte.'
         },
         {
-          id: 'q21', round: 4, type: 'estimate',
+          id: 'q21', edition: 1, slot: 'r4-musik', round: 4, type: 'estimate',
           category: 'Musik · Streaming-Rekord',
           q: 'An Heiligabend 2026 stellte der 80er-Pop-Klassiker „Last Christmas“ von Wham! einen neuen deutschen Tages-Streaming-Rekord auf. Wie viele Millionen Streams erreichte der Song allein am 24. Dezember 2026?',
           target: 8.18, unit: 'Mio. Streams', allowDecimal: true,
           fact: 'Unglaubliche 8,18 Millionen Streams an einem einzigen Tag (GfK Entertainment) – in den Single-Jahrescharts 2026 reichte das für Platz 27.'
         },
         {
-          id: 'q22', round: 4, type: 'estimate',
+          id: 'q22', edition: 1, slot: 'r4-wiss', round: 4, type: 'estimate',
           category: 'Wissenschaft · Raumfahrt',
           q: 'Am 6. April 2026 stellte die Crew von „Artemis II“ hinter dem Mond einen neuen Menschheitsrekord für die größte Entfernung von der Erde auf. Wie viele Tausend Kilometer waren die vier Astronauten maximal entfernt? (z. B. 350)',
           target: 407, unit: 'Tsd. km', allowDecimal: false,
           fact: 'Exakt 406.773 Kilometer (gerundet 407 Tsd. km)! Damit übertraf Artemis II den 56 Jahre alten Rekord von Apollo 13 (400.171 km) aus dem Jahr 1970.'
         },
         {
-          id: 'q23', round: 4, type: 'estimate',
+          id: 'q23', edition: 1, slot: 'r4-hamburg', round: 4, type: 'estimate',
           category: 'Hamburg · Stadtentwicklung',
           q: 'Im Dezember 2026 stimmten über 50.000 Hamburger über drei neue Stationsnamen der künftigen vollautomatischen U-Bahnlinie U5 ab („Grindel (Universität)“, „Volkspark (Arenen)“ und „Jarrestadt (Kampnagel)“). Wie viele Haltestellen soll die gesamte U5 am Ende umfassen?',
           target: 24, unit: 'Haltestellen', allowDecimal: false,
           fact: '14 der insgesamt 24 künftigen U5-Haltestellen haben nun ihren offiziellen Namen; ein erster Probebetrieb im Osten startet voraussichtlich 2027/28, die Gesamtfertigstellung ist bis 2040 geplant.'
         },
         {
-          id: 'q24', round: 4, type: 'estimate',
+          id: 'q24', edition: 1, slot: 'r4-film-kultur', round: 4, type: 'estimate',
           category: 'Filme · Box-Office 2026',
           q: 'Der weltweit erfolgreichste Kinofilm des Jahres 2026 war „Spider-Man: Brand New Day“. Wie viele Milliarden US-Dollar spielte er bis Jahresende weltweit an den Kinokassen ein? (z. B. 1,85)',
           target: 2.54, unit: 'Mrd. USD', allowDecimal: true,
           fact: 'Mit rund 2,54 Milliarden US-Dollar setzte sich „Spider-Man: Brand New Day“ weltweit klar an die Spitze vor „The Odyssey“ (1,81 Mrd. $) und „Avengers: Doomsday“ (über 1,64 Mrd. $, noch im Kino).'
         },
 
-        // --- RUNDE 5: MITTERNACHTS-FINALE (Alles oder Nichts) ---
+        // --- AUSGABE 1 (PREMIERE) · RUNDE 5: MITTERNACHTS-FINALE (Alles oder Nichts) ---
         {
-          id: 'q25', round: 5, type: 'finale',
+          id: 'q25', edition: 1, slot: 'r5-finale', round: 5, type: 'finale',
           teaserCategory: 'Wissenschaft 2026 – Großer deutscher Triumph in Stockholm',
           category: 'Wissenschaft · Nobelpreis 2026',
           q: 'Gleich zwei deutsche Forscher – Peter Hegemann und Georg Nagel – erhielten im Oktober 2026 zusammen mit Karl Deisseroth den Medizin-Nobelpreis. Für welche bahnbrechende Methode, mit der Nervenzellen gezielt durch Licht gesteuert werden können, wurden sie geehrt?',
@@ -2971,17 +3077,370 @@
           ],
           correctIndex: 1,
           fact: 'Mit lichtempfindlichen Kanalproteinen aus Grünalgen revolutionierten Hegemann, Nagel und Deisseroth die Neurowissenschaften. Noch ein deutscher Meilenstein 2026: Im März gewann der Bonner Mathematiker Gerd Faltings als erster Deutscher überhaupt den Abelpreis.'
+        },
+
+        // --- AUSGABE 2 (ZUGABE) · RUNDE 1: CHAMPAGNER-WARM-UP (7x Schnell-Buzzer) ---
+        {
+          id: 'q26', edition: 2, slot: 'r1-popkultur', round: 1, type: 'buzzer', points: 150,
+          category: 'Popkultur Deutschland',
+          q: 'Nach 35 Jahren und 100 gemeinsamen Fällen (nach BR-Zählung) verabschiedete sich zu Ostern 2026 das dienstälteste Münchner „Tatort“-Ermittlerduo aus dem Fernsehen. Wie heißen die beiden Kult-Kommissare?',
+          answer: 'Ivo Batic & Franz Leitmayr (Miroslav Nemec & Udo Wachtveitl)',
+          fact: 'Seit 1991 ermittelten Miroslav Nemec und Udo Wachtveitl in München – ihr Abschieds-Zweiteiler „Unvergänglich“ beendete eine der längsten Serien-Ären der deutschen TV-Geschichte.'
+        },
+        {
+          id: 'q27', edition: 2, slot: 'r1-geografie', round: 1, type: 'buzzer', points: 150,
+          category: 'Geografie & Welt',
+          q: 'Welches europäische Nachbarland präsentierte sich im Oktober 2026 als Ehrengastland auf der 78. Frankfurter Buchmesse und brachte 75 Autorinnen und Autoren an den Main?',
+          answer: 'Tschechien',
+          fact: 'Über 100 neu ins Deutsche übersetzte Bücher begleiteten den tschechischen Gastland-Auftritt in Frankfurt; 2027 übernimmt Chile die Rolle des Ehrengasts.'
+        },
+        {
+          id: 'q28', edition: 2, slot: 'r1-hamburg', round: 1, type: 'buzzer', points: 150,
+          category: 'Hamburg',
+          q: 'Welche weltberühmte Straße auf St. Pauli feierte 2026 ihr 400-jähriges Jubiläum – benannt nach den historischen Seilmachern, die dort einst lange Hanftaue für die Schifffahrt drehten?',
+          answer: 'Die Reeperbahn',
+          fact: 'Am 30. April 2026 startete am Spielbudenplatz das Jubiläumsjahr „400 Jahre Reeperbahn“. Die sogenannte „sündigste Meile der Welt“ ist tatsächlich nur rund 930 Meter lang.'
+        },
+        {
+          id: 'q29', edition: 2, slot: 'r1-kultur', round: 1, type: 'buzzer', points: 150,
+          category: 'Kultur',
+          q: 'Welche rheinische Metropole feierte im September 2026 nach 14 Jahren Sanierung und Baukosten von rund 1,5 Milliarden Euro endlich die Wiedereröffnung ihres Opern- und Schauspielhauses am Offenbachplatz?',
+          answer: 'Köln (Oper Köln / Bühnen Köln)',
+          fact: 'Ursprünglich war die Wiedereröffnung bereits für 2015 geplant gewesen – am 24. September 2026 spielten schließlich Oper, Schauspiel und Gürzenich-Orchester mit einem großen Festakt wieder am Offenbachplatz.'
+        },
+        {
+          id: 'q30', edition: 2, slot: 'r1-filme', round: 1, type: 'buzzer', points: 150,
+          category: 'Filme',
+          q: 'Unter welchem Kofferwort wurde im Dezember 2026 der zeitgleiche Weihnachts-Kinostart der beiden Mega-Blockbuster „Avengers: Doomsday“ und „Dune: Part Three“ gefeiert?',
+          answer: 'Dunesday',
+          fact: 'Wie einst bei „Barbenheimer“ (2023) zog das Doppel-Event Millionen vor die Leinwand – allein für „Avengers: Doomsday“ wurden in Deutschland über eine Million Tickets schon im Vorverkauf gelöst.'
+        },
+        {
+          id: 'q31', edition: 2, slot: 'r1-musik', round: 1, type: 'buzzer', points: 150,
+          category: 'Musik',
+          q: 'Welche US-Rockband verdrängte im Dezember 2026 bei Spotify Wrapped in Deutschland Taylor Swift von Platz 1 der meistgestreamten Künstlerinnen und Künstler?',
+          answer: 'Linkin Park',
+          fact: 'Hinter Linkin Park und Taylor Swift landete der Berliner Rapper Pashanim auf Platz 3 der deutschen Spotify-Künstlercharts 2026; der meistgestreamte Song weltweit war „End of Beginning“ von Djo.'
+        },
+        {
+          id: 'q32', edition: 2, slot: 'r1-sport', round: 1, type: 'buzzer', points: 150,
+          category: 'Sport',
+          q: 'Welches Nachbarland besiegte Deutschland im Februar 2026 im Finale der Handball-Europameisterschaft der Männer und machte damit das historische Triple aus Olympia, WM und EM perfekt?',
+          answer: 'Dänemark',
+          fact: 'Am 1. Februar 2026 holte Gastgeber Dänemark den EM-Titel, während die DHB-Auswahl wie schon bei Olympia 2024 starkes Silber gewann.'
+        },
+
+        // --- AUSGABE 2 (ZUGABE) · RUNDE 2: ZEITSTRAHL 2026 (5x Timeline) ---
+        {
+          id: 'q33', edition: 2, slot: 'r2-sort-1', round: 2, type: 'timeline_sort', maxPoints: 200,
+          category: 'Zeitstrahl · Sport & Weltbühne 2026',
+          q: 'Bringt diese vier großen Sport- und Kulturmomente des Jahres 2026 in die richtige chronologische Reihenfolge (frühestes Ereignis oben)!',
+          items: [
+            { label: 'Super Bowl LX: Sieg der Seattle Seahawks gegen die Patriots', date: '8. Februar 2026' },
+            { label: '79. Filmfestspiele von Cannes: Goldene Palme für „Fjord“', date: '12.–23. Mai 2026' },
+            { label: '250. Unabhängigkeitstag der USA', date: '4. Juli 2026' },
+            { label: '70. Ballon-d’Or-Gala in London (erstmals außerhalb von Paris)', date: '26. Oktober 2026' }
+          ],
+          initialOrder: [2, 0, 3, 1],
+          fact: 'Von den Seahawks in Santa Clara bis zur erstmaligen Ballon-d’Or-Verleihung im London Palladium im Oktober war 2026 voller großer Bühnen.'
+        },
+        {
+          id: 'q34', edition: 2, slot: 'r2-month-1', round: 2, type: 'timeline_month', maxPoints: 200,
+          category: 'Wissenschaft & Raumfahrt',
+          q: 'In welchem Monat 2026 erreichte die europäische ESA-Raumsonde „Hera“ den Doppelasteroiden Didymos, um den Einschlagkrater der früheren NASA-Ablenkungsmission aus der Nähe zu vermessen?',
+          correctMonth: 11,
+          answerLabel: 'November 2026 – Anfang November (ca. 6. November)',
+          fact: 'Der November 2026 war ein großer Raumfahrt-Monat: Neben Heras Ankunft schwenkte am 21. November auch die europäisch-japanische Sonde „BepiColombo“ in eine Umlaufbahn um den Merkur ein.'
+        },
+        {
+          id: 'q35', edition: 2, slot: 'r2-sort-2', round: 2, type: 'timeline_sort', maxPoints: 200,
+          category: 'Zeitstrahl · Musik, Film & All 2026',
+          q: 'In welcher Reihenfolge fanden diese vier besonderen Momente des Jahres 2026 statt?',
+          items: [
+            { label: 'Release von Harry Styles’ Album „Kiss All the Time. Disco, Occasionally“', date: '6. März 2026' },
+            { label: '76. Deutscher Filmpreis („Lola26“) in Berlin', date: '29. Mai 2026' },
+            { label: 'Raumsonde „BepiColombo“ tritt in die Merkur-Umlaufbahn ein', date: '21. November 2026' },
+            { label: 'Veröffentlichung von Spotify Wrapped 2026', date: '2. Dezember 2026' }
+          ],
+          initialOrder: [3, 1, 0, 2],
+          fact: 'Vom Pop-Frühjahr über die Berliner Lola-Gala bis zum Merkur-Orbit und Spotify Wrapped im Spätherbst – ein dicht gepacktes Jahr!'
+        },
+        {
+          id: 'q36', edition: 2, slot: 'r2-month-2', round: 2, type: 'timeline_month', maxPoints: 200,
+          category: 'Politik & Gesellschaft',
+          q: '2026 wählten gleich fünf deutsche Bundesländer ihre Landesparlamente. In welchem Monat fand die Landtagswahl in Mecklenburg-Vorpommern statt, die das deutsche Landtagswahljahr abschloss?',
+          correctMonth: 9,
+          answerLabel: 'September 2026 – am 20. September',
+          fact: 'Baden-Württemberg und Rheinland-Pfalz wählten bereits im März 2026; im September folgten Sachsen-Anhalt, Berlin und am 20. September Mecklenburg-Vorpommern.'
+        },
+        {
+          id: 'q37', edition: 2, slot: 'r2-sort-3', round: 2, type: 'timeline_sort', maxPoints: 200,
+          category: 'Zeitstrahl · Geschichte, Sport & Kultur 2026',
+          q: 'Ordnet diese vier denkwürdigen Ereignisse aus Sport, Kultur und Sprache im Kalenderjahr 2026!',
+          items: [
+            { label: 'Erstes Winter-Olympia-Gold für Brasilien (Lucas Pinheiro Braathen)', date: '14. Februar 2026' },
+            { label: 'DFB-Pokal-Finale: FC Bayern besiegt den VfB Stuttgart mit 3:0', date: '23. Mai 2026' },
+            { label: 'Friedenspreis des Deutschen Buchhandels für Philippe Sands', date: '11. Oktober 2026' },
+            { label: 'GfdS kürt „Anpassungskrise“ zum Wort des Jahres 2026', date: '11. Dezember 2026' }
+          ],
+          initialOrder: [1, 3, 0, 2],
+          fact: 'Lucas Pinheiro Braathen holte im Riesenslalom die allererste Winter-Olympia-Medaille der Geschichte für Südamerika; Philippe Sands erhielt den Friedenspreis in der Frankfurter Paulskirche.'
+        },
+
+        // --- AUSGABE 2 (ZUGABE) · RUNDE 3: KINO, BÜHNE, WELT & ELBE (6x 3-Hinweise-Buzzer) ---
+        {
+          id: 'q38', edition: 2, slot: 'r3-musik-intl', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          category: 'Musik · International',
+          prompt: 'Gesucht ist eine südkoreanische Supergruppe, die 2026 eines der größten Musik-Comebacks des Jahres feierte:',
+          clues: [
+            'Ihr im März 2026 erschienenes fünftes Studioalbum hielt sich wochenlang an der Chartspitze und landete sogar in den deutschen Album-Jahrescharts 2026 auf Platz 2.',
+            'Nach einer rund vierjährigen Gruppenpause wegen Soloprojekten und des obligatorischen Militärdienstes kehrten alle sieben Mitglieder gemeinsam ins Studio zurück.',
+            'Das Comeback-Album trägt den Titel des berühmtesten koreanischen Volksliedes – „Arirang“.'
+          ],
+          answer: 'BTS',
+          fact: '„Arirang“ erschien am 20. März 2026 als erstes Studioalbum der siebenköpfigen Band seit 2020 und belegte auch weltweit bei Spotify Wrapped 2026 Platz 2 der meistgestreamten Alben.',
+          mediaLinks: [
+            { label: 'Album auf Spotify', url: 'https://open.spotify.com/search/BTS%20Arirang' },
+            { label: 'Comeback auf YouTube', url: 'https://www.youtube.com/results?search_query=BTS+Arirang+2026' }
+          ]
+        },
+        {
+          id: 'q39', edition: 2, slot: 'r3-film', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          category: 'Filme · Blockbuster',
+          prompt: 'Gesucht ist ein Oscar-prämierter US-Schauspieler, der im Dezember 2026 eine spektakuläre Marvel-Rückkehr auf der Gegenseite feierte:',
+          clues: [
+            'Sein neuer Weihnachts-Blockbuster bescherte Disney Ende Dezember 2026 als erstem Filmstudio des Jahres über sechs Milliarden Dollar weltweiten Kino-Umsatz.',
+            'Mehr als ein Jahrzehnt lang war er als legendärer Superheld im rot-goldenen Anzug das Gesicht des Marvel Cinematic Universe.',
+            'In „Avengers: Doomsday“ wechselte er überraschend die Seiten und schlüpfte in die Rolle des Superschurken Doctor Doom.'
+          ],
+          answer: 'Robert Downey Jr.',
+          fact: '„Avengers: Doomsday“ startete am 16. Dezember 2026 in Deutschland und legte mit über 1,5 Millionen Zuschauern in den ersten fünf Tagen den stärksten Kinostart seit der Pandemie hin.',
+          mediaLinks: [
+            { label: 'Trailer auf YouTube', url: 'https://www.youtube.com/results?search_query=Avengers+Doomsday+2026+Trailer' }
+          ]
+        },
+        {
+          id: 'q40', edition: 2, slot: 'r3-geo-welt', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          category: 'Geografie & Welt',
+          prompt: 'Gesucht ist das Land, aus dem die Friedensnobelpreisträgerin des Jahres 2026 stammt:',
+          clues: [
+            'Die dort geborene Völkerrechtlerin Navanethem „Navi“ Pillay erhielt am 9. Oktober 2026 in Oslo den Friedensnobelpreis für ihren Einsatz für Frieden und Menschenrechte.',
+            'Als einziges Land der Welt verfügt der Staat gleich über drei Hauptstädte – je eine für Regierung, Parlament und Justiz.',
+            'Es liegt an der Südspitze Afrikas, beheimatet das Kap der Guten Hoffnung und überwand 1994 das System der Apartheid.'
+          ],
+          answer: 'Südafrika',
+          fact: 'Navanethem „Navi“ Pillay kämpfte einst gegen die Apartheid, war UN-Hochkommissarin für Menschenrechte – und erfuhr zunächst verspätet vom Preis, weil das Komitee sie auf einer Tagung nicht erreichen konnte.',
+          mediaLinks: []
+        },
+        {
+          id: 'q41', edition: 2, slot: 'r3-popkultur-de', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          category: 'Popkultur Deutschland · Streaming & Hörbuch',
+          prompt: 'Gesucht ist ein deutscher Bestseller-Autor und Kabarettist, der 2026 die Hörbuch-Charts bei Spotify Wrapped Deutschland dominierte:',
+          clues: [
+            'Er landete 2026 in Deutschland auf Platz 1 der meistgehörten Hörbuch-Autorinnen und -Autoren – vor internationalen Stars wie Freida McFadden und Rebecca Yarros.',
+            'Sein Erfolgs-Hörbuch „Die Känguru-Rebellion“ war 2026 das meistgestreamte Hörbuch Deutschlands auf Spotify.',
+            'Berühmt wurde er mit den satirischen WG-Geschichten um ein vorlautes, kommunistisches Beuteltier.'
+          ],
+          answer: 'Marc-Uwe Kling',
+          fact: 'In den deutschen Spotify-Podcast-Charts 2026 blieb das Spitzen-Trio dagegen unverändert: „Gemischtes Hack“ vor „Mordlust“ und „Kaulitz Hills – Senf aus Hollywood“.',
+          mediaLinks: [
+            { label: 'Hörbuch auf Spotify', url: 'https://open.spotify.com/search/Marc-Uwe%20Kling%20Kaenguru-Rebellion' }
+          ]
+        },
+        {
+          id: 'q42', edition: 2, slot: 'r3-musik-de', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          category: 'Musik · Deutschland',
+          prompt: 'Gesucht ist eine deutsche Rock-Ikone, die im Mai 2026 ihren 80. Geburtstag feierte:',
+          clues: [
+            'Im Februar 2026 zeichnete ihn die GEMA mit dem Sonderpreis „Inspiration“ aus – und im Frühjahr zog er zudem als winzige Figur ins Hamburger Miniatur Wunderland ein.',
+            'Anlässlich seines 80. Geburtstags am 17. Mai 2026 verkündete er gewohnt lässig, er wolle „weiterrocken bis 130“.',
+            'Seit Jahrzehnten residiert der „Panikrocker“ mit Hut und Sonnenbrille im Hamburger Hotel Atlantic.'
+          ],
+          answer: 'Udo Lindenberg',
+          fact: 'Der am 17. Mai 1946 im westfälischen Gronau geborene Musiker prägt den Deutschrock seit über fünf Jahrzehnten – und gratulierte 2026 seiner Wahlheimat-Meile Reeperbahn persönlich zum 400. Geburtstag.',
+          mediaLinks: [
+            { label: 'Auf Spotify suchen', url: 'https://open.spotify.com/search/Udo%20Lindenberg' },
+            { label: 'Auf YouTube suchen', url: 'https://www.youtube.com/results?search_query=Udo+Lindenberg+80+Geburtstag+2026' }
+          ]
+        },
+        {
+          id: 'q43', edition: 2, slot: 'r3-hamburg', round: 3, type: 'clues_buzzer', cluePoints: [300, 200, 100],
+          category: 'Hamburg & Kultur',
+          prompt: 'Gesucht ist Hamburgs beliebteste Touristenattraktion, die 2026 ihr 25-jähriges Jubiläum feierte:',
+          clues: [
+            'Am 9. November 2026 krönte sie ihr Jubiläumsjahr mit der Eröffnung einer sechs Millionen Euro teuren Südamerika-Welt samt Amazonas-Regenwald, Anden und echtem Wasser.',
+            'Seit der Eröffnung am 16. August 2001 in der Speicherstadt besuchten bereits über 27 Millionen Gäste die Anlage der Zwillingsbrüder Frederik und Gerrit Braun.',
+            'Sie hält den Guinness-Weltrekord als größte Modelleisenbahnanlage der Welt.'
+          ],
+          answer: 'Miniatur Wunderland Hamburg',
+          fact: 'In den neuen Abschnitt „Regenwald – Amazonas, Anden und Atacama“ flossen vier Jahre Bauzeit und rund 13.000 liebevoll gestaltete Miniatur-Figuren.',
+          mediaLinks: [
+            { label: 'Regenwald-Welt auf YouTube', url: 'https://www.youtube.com/results?search_query=Miniatur+Wunderland+Regenwald+2026' }
+          ]
+        },
+
+        // --- AUSGABE 2 (ZUGABE) · RUNDE 4: ZAHLEN DES JAHRES 2026 (6x geheime Schätzung) ---
+        {
+          id: 'q44', edition: 2, slot: 'r4-sport', round: 4, type: 'estimate',
+          category: 'Sport · Ballon d’Or 2026',
+          q: 'Am 26. Oktober 2026 gewann Bayern-Stürmer Harry Kane in London als erster Bundesliga-Spieler seit Matthias Sammer (1996) den Ballon d’Or. Wie viele Pflichtspieltore erzielte er in seiner Rekordsaison 2025/26 für den FC Bayern und England insgesamt?',
+          target: 73, unit: 'Tore', allowDecimal: false,
+          fact: 'Unglaubliche 73 Tore in 65 Pflichtspielen (davon 36 in der Bundesliga, 10 im DFB-Pokal inklusive Final-Hattrick, 14 in der Champions League und 12 für England) – im 21. Jahrhundert übertraf nur Lionel Messi diese Saisonmarke.'
+        },
+        {
+          id: 'q45', edition: 2, slot: 'r4-geo-arch', round: 4, type: 'estimate',
+          category: 'Geografie · 100 Jahre Route 66',
+          q: 'Am 11. November 2026 feierte Amerikas legendäre „Mother Road“, die historische Route 66 von Chicago bis Santa Monica, ihren 100. Geburtstag. Wie viele Kilometer lang war die gesamte Strecke?',
+          target: 3940, unit: 'Kilometer', allowDecimal: false,
+          fact: 'Die historische Route 66 maß rund 3.940 Kilometer (2.448 Meilen) und führte durch acht US-Bundesstaaten von Illinois bis an den Pazifik in Kalifornien.'
+        },
+        {
+          id: 'q46', edition: 2, slot: 'r4-musik', round: 4, type: 'estimate',
+          category: 'Musik · Konzert-Rekord 2026',
+          q: 'Statt einer klassischen Welttournee spielte Popstar Harry Styles 2026 eine spektakuläre Residency-Reihe in nur sieben Städten. Wie viele ausverkaufte Konzerte gab er allein am Stück im New Yorker Madison Square Garden (bis zum Finale am 31. Oktober)?',
+          target: 30, unit: 'Konzerte', allowDecimal: false,
+          fact: 'Exakt 30 ausverkaufte Nächte im Madison Square Garden vor über einer halben Million Fans aus 79 Ländern – dafür zog die Arena ein eigenes Ehrenbanner unter das Dach. In London brach er zudem mit 12 Shows den Wembley-Rekord.'
+        },
+        {
+          id: 'q47', edition: 2, slot: 'r4-wiss', round: 4, type: 'estimate',
+          category: 'Wissenschaft · Raumfahrt 2026',
+          q: 'Am 18. November 2026 erreichte die 1977 gestartete NASA-Sonde „Voyager 1“ als erstes von Menschen gebautes Objekt eine Entfernung von exakt einem Lichttag von der Erde. Wie viele Milliarden Kilometer sind das? (z. B. 18,5)',
+          target: 25.9, unit: 'Mrd. km', allowDecimal: true,
+          fact: 'Exakt 25.902.068.371 Kilometer (rund 25,9 Milliarden km) legt Licht in 24 Stunden zurück – eine Frage an Voyager 1 und ihre Antwort dauern damit zusammen volle 48 Stunden.'
+        },
+        {
+          id: 'q48', edition: 2, slot: 'r4-hamburg', round: 4, type: 'estimate',
+          category: 'Hamburg · Maritimes Jubiläum',
+          q: 'Vom 8. bis 10. Mai 2026 feierte Hamburg an den Landungsbrücken wieder das größte Hafenfest der Welt. Wie viele Jahre alt wurde der Hamburger Hafen beim Hafengeburtstag 2026?',
+          target: 837, unit: 'Jahre', allowDecimal: false,
+          fact: 'Der 837. Hafengeburtstag erinnerte an den Freibrief Kaiser Friedrich Barbarossas vom 7. Mai 1189 – und lockte wie jedes Jahr über eine Million Besucherinnen und Besucher an die Elbe.'
+        },
+        {
+          id: 'q49', edition: 2, slot: 'r4-film-kultur', round: 4, type: 'estimate',
+          category: 'Filme · Oscar-Rekord 2026',
+          q: 'Bei der 98. Oscar-Verleihung 2026 stellte Ryan Cooglers Vampir-Epos „Blood & Sinners“ (Sinners) einen neuen Allzeit-Rekord auf und übertraf Klassiker wie „Titanic“. Wie viele Oscar-Nominierungen erhielt der Film insgesamt?',
+          target: 16, unit: 'Nominierungen', allowDecimal: false,
+          fact: 'Exakt 16 Nominierungen – zwei mehr als der bisherige Allzeit-Rekord von 14 Nominierungen („Alles über Eva“, „Titanic“, „La La Land“). Michael B. Jordan gewann den Oscar als Bester Hauptdarsteller, Ludwig Göransson für die Beste Filmmusik.'
+        },
+
+        // --- AUSGABE 2 (ZUGABE) · RUNDE 5: MITTERNACHTS-FINALE (Alles oder Nichts) ---
+        {
+          id: 'q50', edition: 2, slot: 'r5-finale', round: 5, type: 'finale',
+          teaserCategory: 'Wissenschaft & Weltall 2026 – Geisterteilchen am Südpol',
+          category: 'Wissenschaft · Physik-Nobelpreis 2026',
+          q: 'Im Oktober 2026 erhielt der Astrophysiker Francis Halzen den Physik-Nobelpreis für den Nachweis kosmischer „Geisterteilchen“ (Neutrinos). Wie heißt das berühmte Groß-Observatorium tief im Eis des Südpols, das er maßgeblich initiierte?',
+          options: [
+            'Antares',
+            'IceCube',
+            'Borexino',
+            'Super-Kamiokande'
+          ],
+          correctIndex: 1,
+          fact: 'Über 5.000 Lichtsensoren sind für „IceCube“ tief im klaren antarktischen Eis am Südpol eingefroren, um winzige Lichtblitze durchrasender kosmischer Neutrinos aufzuspüren. Auch der Chemie-Nobelpreis 2026 ging an die Grundlagenforschung: Henri Kagan und Kenso Soai wurden für ihre Arbeiten zu spiegelbildlichen Molekülen geehrt.'
         }
       ];
 
-      // Tiebreaker: guaranteed 0% sports!
-      const TIEBREAKER = {
-        id: 'tb', round: 5, type: 'tiebreaker_estimate',
-        category: 'Tiebreaker · Geografie & Weltkultur 2026',
-        q: 'Im Juli 2026 tagte das 48. UNESCO-Welterbekomitee in der südkoreanischen Hafenstadt Busan. Wie viele neue Kultur- und Naturstätten wurden dort weltweit neu auf die UNESCO-Welterbeliste aufgenommen?',
-        target: 25, unit: 'neue Stätten', allowDecimal: false,
-        fact: 'Exakt 25 neue Welterbestätten kamen 2026 in Busan hinzu – außerdem wurde das südkoreanische Wattenmeer „Getbol“ erweitert.'
-      };
+      const QUESTIONS = QUESTION_LIBRARY;
+
+      // Tiebreakers: guaranteed 0% sports!
+      const TIEBREAKER_LIBRARY = [
+        {
+          id: 'tb', edition: 1, slot: 'tb', round: 5, type: 'tiebreaker_estimate',
+          category: 'Tiebreaker · Geografie & Weltkultur 2026',
+          q: 'Im Juli 2026 tagte das 48. UNESCO-Welterbekomitee in der südkoreanischen Hafenstadt Busan. Wie viele neue Kultur- und Naturstätten wurden dort weltweit neu auf die UNESCO-Welterbeliste aufgenommen?',
+          target: 25, unit: 'neue Stätten', allowDecimal: false,
+          fact: 'Exakt 25 neue Welterbestätten kamen 2026 in Busan hinzu – außerdem wurde das südkoreanische Wattenmeer „Getbol“ erweitert.'
+        },
+        {
+          id: 'tb2', edition: 2, slot: 'tb', round: 5, type: 'tiebreaker_estimate',
+          category: 'Tiebreaker · Kultur & Bücherwelt 2026',
+          q: 'Die 78. Frankfurter Buchmesse zog im Oktober 2026 wieder Fachpublikum und Lesefans aus 137 Ländern an den Main. Wie viele Tausend Besucherinnen und Besucher zählte die Messe insgesamt? (z. B. 180)',
+          target: 236, unit: 'Tsd. Besucher', allowDecimal: false,
+          fact: 'Offiziell verzeichnete die Frankfurter Buchmesse 2026 genau 236.000 Besucherinnen und Besucher sowie rund 4.000 Aussteller – Ehrengast war Tschechien.'
+        }
+      ];
+
+      const TIEBREAKER = TIEBREAKER_LIBRARY[0];
+
+      const QuestionDeck = (function () {
+        function getQuestionById(id) {
+          return QUESTION_LIBRARY.find(q => q.id === id) || null;
+        }
+        function getTiebreakerById(id) {
+          return TIEBREAKER_LIBRARY.find(t => t.id === id) || null;
+        }
+        function shuffle(arr, rng) {
+          const out = arr.slice();
+          for (let i = out.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [out[i], out[j]] = [out[j], out[i]];
+          }
+          return out;
+        }
+        function getStats(playedQuestionIds = [], playedTiebreakerIds = []) {
+          const validQIds = new Set(QUESTION_LIBRARY.map(q => q.id));
+          const validTbIds = new Set(TIEBREAKER_LIBRARY.map(t => t.id));
+          const playedQ = new Set((playedQuestionIds || []).filter(id => validQIds.has(id)));
+          const playedTb = new Set((playedTiebreakerIds || []).filter(id => validTbIds.has(id)));
+          const ed1 = QUESTION_LIBRARY.filter(q => q.edition === 1);
+          const ed2 = QUESTION_LIBRARY.filter(q => q.edition === 2);
+          return {
+            total: QUESTION_LIBRARY.length,
+            played: playedQ.size,
+            unplayed: Math.max(0, QUESTION_LIBRARY.length - playedQ.size),
+            ed1Played: ed1.filter(q => playedQ.has(q.id)).length,
+            ed1Total: ed1.length,
+            ed2Played: ed2.filter(q => playedQ.has(q.id)).length,
+            ed2Total: ed2.length,
+            tbPlayed: playedTb.size,
+            tbTotal: TIEBREAKER_LIBRARY.length
+          };
+        }
+        function buildDeck(mode, playedQuestionIds = [], playedTiebreakerIds = [], rng = Math.random) {
+          const playedQ = new Set(playedQuestionIds || []);
+          const playedTb = new Set(playedTiebreakerIds || []);
+          if (mode === 'edition1') {
+            return {
+              questionIds: DECK_SLOTS.map(slot => QUESTION_LIBRARY.find(q => q.edition === 1 && q.slot === slot).id),
+              tiebreakerId: 'tb'
+            };
+          }
+          if (mode === 'edition2') {
+            return {
+              questionIds: DECK_SLOTS.map(slot => QUESTION_LIBRARY.find(q => q.edition === 2 && q.slot === slot).id),
+              tiebreakerId: 'tb2'
+            };
+          }
+          // Balanced mix: pick unplayed candidate per slot first, shuffle inside R1, R3, R4
+          const picked = DECK_SLOTS.map(slot => {
+            const candidates = QUESTION_LIBRARY.filter(q => q.slot === slot);
+            const unplayed = candidates.filter(q => !playedQ.has(q.id));
+            const pool = unplayed.length > 0 ? unplayed : candidates;
+            return pool[Math.floor(rng() * pool.length)].id;
+          });
+          const r1 = shuffle(picked.slice(0, 7), rng);
+          const r2 = picked.slice(7, 12); // keep sort, month, sort, month, sort cadence
+          const r3 = shuffle(picked.slice(12, 18), rng);
+          const r4 = shuffle(picked.slice(18, 24), rng);
+          const r5 = picked.slice(24, 25);
+          const tbUnplayed = TIEBREAKER_LIBRARY.filter(t => !playedTb.has(t.id));
+          const tbPool = tbUnplayed.length > 0 ? tbUnplayed : TIEBREAKER_LIBRARY;
+          const tiebreakerId = tbPool[Math.floor(rng() * tbPool.length)].id;
+          return {
+            questionIds: [...r1, ...r2, ...r3, ...r4, ...r5],
+            tiebreakerId
+          };
+        }
+        function suggestNextMode(currentMode, playedQuestionIds = []) {
+          const stats = getStats(playedQuestionIds);
+          if (currentMode === 'edition2' && stats.ed1Played < stats.ed1Total) return 'edition1';
+          if (currentMode === 'edition1' && stats.ed2Played < stats.ed2Total) return 'edition2';
+          if (stats.ed2Played === 0) return 'edition2';
+          if (stats.ed1Played === 0) return 'edition1';
+          return 'mix';
+        }
+        return { getQuestionById, getTiebreakerById, buildDeck, suggestNextMode, getStats };
+      })();
 
       /* =====================================================================
          2. PURE-JS ISO/IEC 18004 QR CODE GENERATOR (Versions 1–10, EC L & M)
@@ -4270,7 +4729,55 @@
           };
         }
 
+        function loadHistory() {
+          const validQIds = new Set(QUESTION_LIBRARY.map(q => q.id));
+          const validTbIds = new Set(TIEBREAKER_LIBRARY.map(t => t.id));
+          try {
+            const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
+            if (!raw) return { playedQuestionIds: [], playedTiebreakerIds: [] };
+            const parsed = JSON.parse(raw);
+            return {
+              playedQuestionIds: Array.from(new Set((Array.isArray(parsed?.playedQuestionIds) ? parsed.playedQuestionIds : []).filter(id => validQIds.has(id)))),
+              playedTiebreakerIds: Array.from(new Set((Array.isArray(parsed?.playedTiebreakerIds) ? parsed.playedTiebreakerIds : []).filter(id => validTbIds.has(id))))
+            };
+          } catch (_) {
+            return { playedQuestionIds: [], playedTiebreakerIds: [] };
+          }
+        }
+
+        function saveHistory(hist) {
+          try {
+            localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify({
+              playedQuestionIds: Array.from(new Set(hist.playedQuestionIds || [])),
+              playedTiebreakerIds: Array.from(new Set(hist.playedTiebreakerIds || []))
+            }));
+          } catch (_) {}
+        }
+
+        function markQuestionPlayed(qId) {
+          if (!qId || !QuestionDeck.getQuestionById(qId)) return;
+          const hist = loadHistory();
+          if (!hist.playedQuestionIds.includes(qId)) {
+            hist.playedQuestionIds.push(qId);
+            saveHistory(hist);
+          }
+        }
+
+        function markTiebreakerPlayed(tbId) {
+          if (!tbId || !QuestionDeck.getTiebreakerById(tbId)) return;
+          const hist = loadHistory();
+          if (!hist.playedTiebreakerIds.includes(tbId)) {
+            hist.playedTiebreakerIds.push(tbId);
+            saveHistory(hist);
+          }
+        }
+
+        function clearHistory() {
+          try { localStorage.removeItem(STORAGE_HISTORY_KEY); } catch (_) {}
+        }
+
         function defaultState() {
+          const initialDeck = QuestionDeck.buildDeck('edition2');
           return {
             roomCode: generateRoomCode(),
             brokerIdx: 0,
@@ -4281,7 +4788,10 @@
             settingsOpen: false,
             confirmReset: false,
             phase: 'lobby', // lobby | round_intro | question | buzzed | reveal | round_summary | podium
-            qIndex: 0,      // index into QUESTIONS (or TIEBREAKER when inTiebreaker=true)
+            editionMode: 'edition2', // edition2 | edition1 | mix
+            deckIds: initialDeck.questionIds,
+            tiebreakerId: initialDeck.tiebreakerId,
+            qIndex: 0,      // index into activeDeck() (or tiebreakerId when inTiebreaker=true)
             inTiebreaker: false,
             tiebreakerIds: [],
             tiebreakerTiedAgain: false,
@@ -4313,9 +4823,31 @@
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && parsed.roomCode) {
+              const validModes = new Set(EDITIONS.map(e => e.id));
+              const hasValidDeck = Array.isArray(parsed.deckIds) && parsed.deckIds.length > 0 && parsed.deckIds.every(id => !!QuestionDeck.getQuestionById(id));
+              let editionMode = validModes.has(parsed.editionMode) ? parsed.editionMode : 'edition2';
+              let deckIds;
+              let tiebreakerId = QuestionDeck.getTiebreakerById(parsed.tiebreakerId) ? parsed.tiebreakerId : (editionMode === 'edition1' ? 'tb' : 'tb2');
+              if (hasValidDeck) {
+                deckIds = parsed.deckIds;
+              } else if (parsed.phase && parsed.phase !== 'lobby') {
+                // Legacy v1 in-progress save: preserve Edition 1 sequence
+                editionMode = 'edition1';
+                const ed1 = QuestionDeck.buildDeck('edition1');
+                deckIds = ed1.questionIds;
+                tiebreakerId = ed1.tiebreakerId;
+              } else {
+                editionMode = validModes.has(parsed.editionMode) ? parsed.editionMode : 'edition2';
+                const fresh = QuestionDeck.buildDeck(editionMode);
+                deckIds = fresh.questionIds;
+                tiebreakerId = fresh.tiebreakerId;
+              }
               state = {
                 ...defaultState(),
                 ...parsed,
+                editionMode,
+                deckIds,
+                tiebreakerId,
                 stats: { ...defaultStats(), ...(parsed.stats || {}) },
                 settingsOpen: false,
                 paused: false,
@@ -4365,6 +4897,9 @@
               couchMode: state.couchMode,
               buzzTimerEnabled: state.buzzTimerEnabled,
               phase: state.phase,
+              editionMode: state.editionMode,
+              deckIds: state.deckIds,
+              tiebreakerId: state.tiebreakerId,
               qIndex: state.qIndex,
               inTiebreaker: state.inTiebreaker,
               tiebreakerIds: state.tiebreakerIds,
@@ -4391,9 +4926,18 @@
           } catch (_) {}
         }
 
+        function activeDeck() {
+          const resolved = (state.deckIds || []).map(id => QuestionDeck.getQuestionById(id)).filter(Boolean);
+          return resolved.length > 0
+            ? resolved
+            : QuestionDeck.buildDeck('edition2').questionIds.map(id => QuestionDeck.getQuestionById(id));
+        }
+
         function currentQuestion() {
-          if (state.inTiebreaker) return TIEBREAKER;
-          return QUESTIONS[state.qIndex] || null;
+          if (state.inTiebreaker) {
+            return QuestionDeck.getTiebreakerById(state.tiebreakerId) || TIEBREAKER_LIBRARY[0];
+          }
+          return activeDeck()[state.qIndex] || null;
         }
 
         function activePlayersForQuestion() {
@@ -5087,6 +5631,10 @@
           }
           SoundFX.unlock();
           SoundFX.fanfare();
+          const hist = loadHistory();
+          const built = QuestionDeck.buildDeck(state.editionMode || 'edition2', hist.playedQuestionIds, hist.playedTiebreakerIds);
+          state.deckIds = built.questionIds;
+          state.tiebreakerId = built.tiebreakerId;
           state.qIndex = 0;
           state.inTiebreaker = false;
           state.tiebreakerIds = [];
@@ -5095,6 +5643,70 @@
           state.players.forEach(p => { p.score = 0; p.tiebreakerWon = false; displayedScores[p.id] = 0; });
           snapshotRoundStart();
           state.phase = 'round_intro';
+          broadcastState();
+          render();
+        }
+
+        function selectEditionMode(mode) {
+          if (!EDITIONS.some(e => e.id === mode)) return;
+          state.editionMode = mode;
+          const hist = loadHistory();
+          const built = QuestionDeck.buildDeck(mode, hist.playedQuestionIds, hist.playedTiebreakerIds);
+          state.deckIds = built.questionIds;
+          state.tiebreakerId = built.tiebreakerId;
+          persist();
+          renderStage();
+        }
+
+        function startRematch() {
+          clearTimeout(buzzWindowTimer);
+          buzzWindowTimer = null;
+          buzzCandidates = [];
+          stopBuzzTimer();
+          clearTimeout(finaleBeatTimer);
+          finaleBeatTimer = null;
+          finaleActiveIdx = -1;
+          podiumConfirmReset = false;
+          lastLobbyFlash = null;
+          lastPedestalRosterSig = '';
+          const hist = loadHistory();
+          const nextMode = QuestionDeck.suggestNextMode(state.editionMode, hist.playedQuestionIds);
+          const built = QuestionDeck.buildDeck(nextMode, hist.playedQuestionIds, hist.playedTiebreakerIds);
+          state.players.forEach(p => {
+            p.score = 0;
+            p.tiebreakerWon = false;
+            displayedScores[p.id] = 0;
+          });
+          state.editionMode = nextMode;
+          state.deckIds = built.questionIds;
+          state.tiebreakerId = built.tiebreakerId;
+          state.phase = 'lobby';
+          state.qIndex = 0;
+          state.inTiebreaker = false;
+          state.tiebreakerIds = [];
+          state.tiebreakerTiedAgain = false;
+          state.cluesShown = 1;
+          state.buzzedPlayerId = null;
+          state.buzzDeltaMs = null;
+          state.lockedOutIds = [];
+          state.refereeIds = [];
+          state.answerShown = false;
+          state.submissions = {};
+          state.wagers = {};
+          state.finaleStep = 'wager';
+          state.finaleRevealCount = 0;
+          state.finaleRevealBeat = 'done';
+          state.lastRoundDeltas = {};
+          state.lastRevealData = null;
+          state.roundSummaryNum = 1;
+          state.roundStartScores = {};
+          state.roundStartRanks = {};
+          state.stats = defaultStats();
+          state.fastestBuzzRecord = null;
+          couchActivePlayerIdx = 0;
+          couchSortDraft = [];
+          couchError = '';
+          SoundFX.tick();
           broadcastState();
           render();
         }
@@ -5108,6 +5720,10 @@
           finaleBeatTimer = null;
           finaleActiveIdx = -1;
           const q = currentQuestion();
+          if (q) {
+            if (state.inTiebreaker) markTiebreakerPlayed(q.id);
+            else markQuestionPlayed(q.id);
+          }
           state.phase = 'question';
           state.cluesShown = 1;
           state.buzzedPlayerId = null;
@@ -5187,8 +5803,9 @@
               }
               return;
             }
-            const curQ = QUESTIONS[state.qIndex];
-            const nextQ = QUESTIONS[state.qIndex + 1];
+            const deck = activeDeck();
+            const curQ = deck[state.qIndex];
+            const nextQ = deck[state.qIndex + 1];
             if (!nextQ) {
               goToPodium();
               return;
@@ -5452,7 +6069,7 @@
           else if (q && state.phase !== 'lobby') {
             const roundLabel = state.phase === 'round_summary'
               ? `Zwischenstand · Runde ${state.roundSummaryNum}`
-              : `Runde ${q.round} / 5 · Frage ${state.qIndex + 1} / ${QUESTIONS.length}`;
+              : `Runde ${q.round} / 5 · Frage ${state.qIndex + 1} / ${activeDeck().length}`;
             progressText = roundLabel;
           }
           const muted = SoundFX.isMuted();
@@ -5605,12 +6222,44 @@
         function renderLobbyStage() {
           const joinUrl = getJoinURL();
           const qrSvg = QRCode.toSVG(joinUrl, { ecLevel: 'M', quiet: 4 });
+          const hist = loadHistory();
+          const histStats = QuestionDeck.getStats(hist.playedQuestionIds, hist.playedTiebreakerIds);
           const roundsHtml = ROUNDS.map(r => `
             <div class="lobby-round-chip">
               <span>Runde ${r.id}</span>
               <strong>${esc(r.shortTitle)}</strong>
             </div>
           `).join('');
+          const editionsHtml = EDITIONS.map(ed => {
+            const active = state.editionMode === ed.id;
+            let meta = '';
+            if (ed.id === 'edition2') {
+              meta = histStats.ed2Played === 0
+                ? 'Neu · 25 ungespielt'
+                : (histStats.ed2Played >= histStats.ed2Total
+                  ? '25/25 gespielt'
+                  : `${histStats.ed2Total - histStats.ed2Played}/25 ungespielt`);
+            } else if (ed.id === 'edition1') {
+              meta = histStats.ed1Played === 0
+                ? 'Klassik · 25 Fragen'
+                : (histStats.ed1Played >= histStats.ed1Total
+                  ? '25/25 gespielt'
+                  : `${histStats.ed1Total - histStats.ed1Played}/25 ungespielt`);
+            } else {
+              meta = histStats.unplayed > 0
+                ? `${histStats.unplayed} / ${histStats.total} ungespielt`
+                : 'Alle 50 im Mix';
+            }
+            return `
+              <button type="button" class="edition-btn ${active ? 'active' : ''}" data-edition-id="${esc(ed.id)}" aria-pressed="${active ? 'true' : 'false'}">
+                <div class="edition-btn-top">
+                  <span class="edition-btn-title">${esc(ed.label)}</span>
+                  <span class="edition-btn-check" aria-hidden="true">✦</span>
+                </div>
+                <span class="edition-btn-meta">${esc(meta)}</span>
+              </button>
+            `;
+          }).join('');
           return `
             <div class="lobby-grid">
               <div>
@@ -5621,6 +6270,10 @@
                   Scannt mit euren Smartphones den QR-Code rechts, wählt Name und Emblem – und schon sind eure Handys die Buzzer für fünf festliche Runden quer durch das Jahr 2026.
                 </p>
                 <div class="lobby-rounds-strip">${roundsHtml}</div>
+                <div class="lobby-edition-wrap">
+                  <div class="lobby-edition-label">Fragen-Ausgabe wählen · 50 Fragen + 2 Tiebreaker</div>
+                  <div class="lobby-edition-grid" role="group" aria-label="Fragen-Ausgabe">${editionsHtml}</div>
+                </div>
                 <div class="lobby-actions">
                   <button class="btn btn-gold" id="btn-start-show">Show starten →</button>
                   <button class="btn btn-outline" id="btn-lobby-couch">${state.couchMode ? 'Couch-Modus aktiv ✓' : 'Ohne Handys (Couch-Modus)'}</button>
@@ -6099,7 +6752,7 @@
               <button class="btn btn-outline" id="btn-accept-co">Als Co-Champions feiern →</button>
             `;
           } else {
-            const nextLabel = state.inTiebreaker ? 'Zur Siegerehrung →' : (state.qIndex + 1 >= QUESTIONS.length ? 'Zum Finale-Podium →' : 'Weiter →');
+            const nextLabel = state.inTiebreaker ? 'Zur Siegerehrung →' : (state.qIndex + 1 >= activeDeck().length ? 'Zum Finale-Podium →' : 'Weiter →');
             controlsHtml = `<button class="btn btn-gold" id="btn-next-flow">${nextLabel}</button>`;
           }
 
@@ -6253,7 +6906,7 @@
               ${awardsHtml}
               <div class="stage-controls">
                 ${needTiebreak ? `<button class="btn btn-gold" id="btn-start-tb">Tiebreaker starten (ohne Sport) →</button>` : ''}
-                ${!needTiebreak ? `<button class="btn btn-outline" id="btn-fx-more">Feuerwerk zünden</button>` : ''}
+                ${!needTiebreak ? `<button class="btn btn-gold" id="btn-rematch">Revanche (neue Fragen) →</button><button class="btn btn-outline" id="btn-fx-more">Feuerwerk zünden</button>` : ''}
                 ${podiumConfirmReset
                   ? `<button class="btn btn-crimson" id="btn-restart-confirm">Ja, neues Spiel starten</button>
                      <button class="btn btn-outline" id="btn-restart-cancel">Abbrechen</button>`
@@ -6314,6 +6967,8 @@
               </div>
             `;
           } else if (state.settingsOpen) {
+            const hist = loadHistory();
+            const histStats = QuestionDeck.getStats(hist.playedQuestionIds, hist.playedTiebreakerIds);
             const playersMgrHtml = state.players.length > 0 ? `
               <div class="player-mgr-box">
                 <div style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-primary)">Spieler, Namen &amp; Punkte korrigieren</div>
@@ -6370,6 +7025,13 @@
                         <button class="btn-icon" id="btn-test-midnight">2027</button>
                       </div>
                     </div>
+                    <div class="settings-row">
+                      <div>
+                        <strong>Fragen-Verlauf (50 Fragen + 2 Tiebreaker)</strong>
+                        <small>Bisher gespielt: ${histStats.played} / ${histStats.total} (Ausgabe 1: ${histStats.ed1Played}/${histStats.ed1Total} · Ausgabe 2: ${histStats.ed2Played}/${histStats.ed2Total})</small>
+                      </div>
+                      <button class="btn-icon" id="btn-reset-history" ${histStats.played === 0 && histStats.tbPlayed === 0 ? 'disabled style="opacity:0.45;cursor:default"' : ''}>Verlauf löschen</button>
+                    </div>
                     ${playersMgrHtml}
                     ${state.confirmReset ? `
                       <div class="confirm-reset-bar">
@@ -6423,6 +7085,11 @@
           bind('btn-reconnect-bus', () => { bus.forceReconnect(); state.settingsOpen = false; renderOverlays(); });
           bind('btn-test-fx', () => { CanvasFX.launchFireworks(6000, true); SoundFX.fanfare(); });
           bind('btn-test-midnight', triggerNewYearCelebration);
+          bind('btn-reset-history', () => {
+            clearHistory();
+            renderOverlays();
+            if (state.phase === 'lobby') renderStage();
+          });
           bind('btn-reset-game', () => { state.confirmReset = true; renderOverlays(); });
           bind('btn-reset-cancel', () => { state.confirmReset = false; renderOverlays(); });
           bind('btn-reset-confirm', resetGame);
@@ -6442,6 +7109,9 @@
           const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
           bind('btn-start-show', startGame);
           bind('btn-lobby-couch', toggleCouchMode);
+          document.querySelectorAll('[data-edition-id]').forEach(btn => {
+            btn.addEventListener('click', () => selectEditionMode(btn.dataset.editionId));
+          });
           bind('btn-begin-round', startCurrentQuestion);
           bind('btn-show-answer', showAnswerNow);
           bind('btn-next-clue', revealNextClue);
@@ -6451,6 +7121,7 @@
           bind('btn-start-tb', startTiebreaker);
           bind('btn-retry-tb', startTiebreaker);
           bind('btn-accept-co', acceptCoChampions);
+          bind('btn-rematch', startRematch);
           bind('btn-fx-more', () => { CanvasFX.launchFireworks(10000, true); SoundFX.fanfare(); });
           bind('btn-restart-all', () => { podiumConfirmReset = true; renderStage(); });
           bind('btn-restart-cancel', () => { podiumConfirmReset = false; renderStage(); });
@@ -6587,6 +7258,11 @@
           getState: () => state,
           advanceFlow,
           resetGame,
+          selectEditionMode,
+          startRematch,
+          loadHistory,
+          clearHistory,
+          activeDeck,
           triggerNewYear: triggerNewYearCelebration
         };
       }
@@ -7345,8 +8021,13 @@
          ===================================================================== */
       window.__MIDNIGHT_GALA__ = {
         ROUNDS,
+        EDITIONS,
+        DECK_SLOTS,
         QUESTIONS,
+        QUESTION_LIBRARY,
         TIEBREAKER,
+        TIEBREAKER_LIBRARY,
+        QuestionDeck,
         QRCode,
         MQTTCodec,
         Scoring,
