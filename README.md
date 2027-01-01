@@ -11,7 +11,7 @@ Eine festliche, elegante **Art-Déco Silvester-Gameshow** zum Jahresrückblick 2
 ## Setup für den Abend (3 Schritte)
 
 1. **TV-Bühne starten:** Die Live-URL auf dem iPad im Browser öffnen und per **AirPlay-Bildschirmsynchronisierung** auf den Fernseher spiegeln.
-2. **Smartphones verbinden:** Alle Mitspieler scannen den **QR-Code** vom Fernseher mit der Smartphone-Kamera (kein App-Download, kein Account nötig), wählen Namen, Emblem und Akzentfarbe.
+2. **Smartphones verbinden:** Alle Gäste scannen den **QR-Code** vom Fernseher mit der Smartphone-Kamera (kein App-Download, kein Account nötig), wählen ihre Rolle (**Mitspieler** oder optional **Moderator**) und ihren Namen. In der Lobby lässt sich die Rolle jederzeit wechseln.
 3. **Buzzer testen & loslegen:** In der Lobby kurz den Buzzer drücken, um Ton & Verbindung zu prüfen, dann auf **„Show starten →“** tippen.
 
 ## Die 5 Runden (ca. 45–60 Minuten)
@@ -34,12 +34,13 @@ Eine festliche, elegante **Art-Déco Silvester-Gameshow** zum Jahresrückblick 2
 
 ## Praktische Extras
 
-- **Steuerung vom Sofa & Geheimer Schiedsrichter:** Jedes Smartphone hat unten eine dezente Leiste **„TV steuern“** (`Nächster Hinweis`, `Lösung zeigen`, `Weiter →`, `Pause`). Bei Buzzer-Fragen kann sich eine nicht-antwortende Person die Musterlösung diskret nur auf dem eigenen Handy anzeigen lassen, während das TV für Nachbuzzern spoilerfrei bleibt.
+- **Optionaler Moderator-Modus:** Ein (oder mehrere) Teilnehmer können beim Beitritt **„Moderator“** wählen. Moderatoren spielen nicht um Punkte mit, sehen alle Musterlösungen, Fakten, Hinweise (auch noch verdeckte) und den Live-Fortschritt exklusiv auf dem eigenen Smartphone, bewerten Buzzer-Antworten und steuern die TV-Bühne.
+- **Alle spielen mit & Schiedsrichter nach Buzzer:** Wenn niemand Moderator ist, können alle ganz normal mitspielen. In den Buzzer-Runden (1 & 3) erscheint bei der Person, die gebuzzert hat, der Button **„Lösung als Schiedsrichter aufdecken“** – die Musterlösung wird dann diskret nur auf dem eigenen Handy gezeigt und direkt bewertet, während das TV für Nachbuzzern spoilerfrei bleibt. Unten steht zudem die Leiste **„TV steuern“** (`Nächster Hinweis`, `Lösung zeigen`, `Weiter →`, `Pause`) bereit.
 - **Nachschenk-Pause:** Der Pause-Button blendet eine stilvolle „Zum Wohl!“-Karte ein; Punkte und Verbindungen bleiben erhalten.
 - **Live-Silvester-Countdown:** Dezente Uhr bis `00:00:00` oben rechts auf dem Fernseher – inklusive 10-Sekunden-Endspurt und automatischem „Prosit Neujahr 2027!“-Feuerwerk zum Jahreswechsel.
 - **Web-Audio-Sounds:** Komplett synthetisch generiert (individuelle Buzzer-Töne, Gong, Ticken, Suspense, Fanfare), jederzeit stummschaltbar.
-- **Couch-Modus (Offline-Fallback) & Host-Verwaltung:** Über **„Menü“** lassen sich der Couch-Modus, der optionale 10-Sekunden-Antwort-Timer, der Fragen-Verlauf sowie Spielernamen und Punkte jederzeit anpassen.
-- **Automatische Sicherung:** Spielstand, Punkte und Fragen-Verlauf werden laufend lokal auf dem Host-iPad gespeichert; getrennte Smartphones verbinden sich per 1-Tap wieder unter derselben Spieler-ID.
+- **Couch-Modus (Offline-Fallback) & Host-Verwaltung:** Über **„Menü“** lassen sich der Couch-Modus, der optionale 10-Sekunden-Antwort-Timer, der Fragen-Verlauf sowie Moderatoren, Spielernamen und Punkte jederzeit anpassen.
+- **Automatische Sicherung:** Spielstand, Punkte und Fragen-Verlauf werden laufend lokal auf dem Host-iPad gespeichert; getrennte Smartphones verbinden sich per 1-Tap wieder unter derselben ID und Rolle.
 
 ## 1-Minuten-Check vor dem Dinner
 

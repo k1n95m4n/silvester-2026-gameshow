@@ -541,6 +541,58 @@
       color: var(--ivory-muted);
       margin-top: 14px;
     }
+    .lobby-mod-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .lobby-mod-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border: 1px solid var(--gold-hairline-strong);
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.12);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+    .lobby-mod-pill.offline {
+      opacity: 0.65;
+      border-color: var(--gold-hairline);
+    }
+    .lobby-mod-kick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-hairline-strong);
+      background: rgba(11, 16, 27, 0.65);
+      color: var(--ivory-soft);
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lobby-mod-kick:hover {
+      border-color: var(--crimson);
+      color: #F5B4BA;
+    }
+    .lobby-mod-hint {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+    }
+    .host-mod-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
     .status-dot {
       width: 8px;
       height: 8px;
@@ -2344,6 +2396,235 @@
       font-weight: 700;
       color: var(--ivory);
       margin-top: 3px;
+    }
+    .referee-answer-fact {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--ivory-soft);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--gold-hairline);
+    }
+    .role-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .role-option {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--gold-hairline);
+      background: var(--surface-inset);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ivory);
+      transition: all 0.15s ease;
+    }
+    .role-option.selected {
+      border-color: var(--gold-light);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+    .role-option-title {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .role-option-desc {
+      font-size: 0.74rem;
+      line-height: 1.32;
+      color: var(--ivory-muted);
+    }
+    .mod-join-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--gold-hairline-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(212, 175, 55, 0.08);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ivory-soft);
+    }
+    .player-score-pill.is-mod-pill {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+    }
+    .role-switch-btn {
+      margin-top: 8px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+    }
+    .self-referee-box {
+      width: 100%;
+      border-color: var(--gold-primary);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), var(--surface-velvet));
+    }
+    .referee-hint {
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .referee-btn-primary {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+    .referee-btn-primary:hover { background: rgba(212, 175, 55, 0.28); }
+    .mod-wait-note {
+      font-size: 0.84rem;
+      color: var(--ivory-muted);
+      text-align: center;
+      padding: 8px 12px;
+      border: 1px solid var(--gold-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--surface-velvet-soft);
+      width: 100%;
+    }
+    .mod-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .mod-section-card {
+      padding: 14px;
+      border: 1px solid var(--gold-hairline-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-velvet);
+    }
+    .mod-buzz-alert {
+      padding: 14px;
+      border: 1.5px solid var(--gold-light);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(60, 157, 116, 0.24), rgba(11, 16, 27, 0.92));
+      text-align: center;
+    }
+    .mod-buzz-name {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .mod-question-text {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ivory);
+    }
+    .mod-clue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .mod-clue-row {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-hairline-strong);
+      background: rgba(212, 175, 55, 0.08);
+      font-size: 0.84rem;
+      line-height: 1.38;
+    }
+    .mod-clue-row.is-hidden {
+      border-style: dashed;
+      border-color: var(--gold-hairline);
+      background: rgba(11, 16, 27, 0.55);
+      opacity: 0.86;
+    }
+    .mod-clue-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 3px;
+    }
+    .mod-answer-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-primary);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.18), rgba(11, 16, 27, 0.92));
+    }
+    .mod-answer-details {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--ivory-soft);
+    }
+    .mod-players-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mod-player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-hairline);
+      background: var(--surface-inset);
+      font-size: 0.78rem;
+      color: var(--ivory-soft);
+    }
+    .mod-player-chip.done {
+      border-color: #3C9D74;
+      background: rgba(60, 157, 116, 0.18);
+      color: #B9EED6;
+    }
+    .mod-player-chip.locked {
+      border-color: rgba(200, 82, 95, 0.6);
+      background: rgba(200, 82, 95, 0.14);
+      color: #F5B4BA;
+    }
+    .mod-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .mod-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mod-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .player-mod-footer {
+      text-align: center;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      padding: 6px 4px;
     }
     .wager-display.is-all-in {
       color: #FFF4CE;
@@ -4800,6 +5081,7 @@
             buzzDeltaMs: null,
             lockedOutIds: [],
             refereeIds: [],
+            buzzedRefRevealed: false,
             answerShown: false,
             submissions: {}, // playerId -> payload
             wagers: {},      // playerId -> number
@@ -4812,6 +5094,7 @@
             roundStartScores: {},
             roundStartRanks: {},
             players: [], // { id, name, avatar, color, score, online, lastSeen, isLocal, tiebreakerWon }
+            moderators: [], // { id, name, avatar, color, online, lastSeen }
             stats: defaultStats(),
             fastestBuzzRecord: null // kept in sync with stats.fastestDelta
           };
@@ -4848,6 +5131,8 @@
                 editionMode,
                 deckIds,
                 tiebreakerId,
+                moderators: Array.isArray(parsed.moderators) ? parsed.moderators : [],
+                buzzedRefRevealed: !!parsed.buzzedRefRevealed,
                 stats: { ...defaultStats(), ...(parsed.stats || {}) },
                 settingsOpen: false,
                 paused: false,
@@ -4909,6 +5194,7 @@
               buzzDeltaMs: state.buzzDeltaMs,
               lockedOutIds: state.lockedOutIds,
               refereeIds: state.refereeIds,
+              buzzedRefRevealed: state.buzzedRefRevealed,
               answerShown: state.answerShown,
               submissions: state.submissions,
               wagers: state.wagers,
@@ -4920,10 +5206,28 @@
               roundStartScores: state.roundStartScores,
               roundStartRanks: state.roundStartRanks,
               players: state.players,
+              moderators: state.moderators,
               stats: state.stats,
               fastestBuzzRecord: state.stats.fastestDelta
             }));
           } catch (_) {}
+        }
+
+        function hasModerator() {
+          return (state.moderators || []).length > 0;
+        }
+
+        function isModeratorId(pid) {
+          return (state.moderators || []).some(m => m.id === pid);
+        }
+
+        function isPlayerId(pid) {
+          return state.players.some(p => p.id === pid);
+        }
+
+        function isTiebreakerNeeded() {
+          const leaders = Scoring.getLeaders(state.players);
+          return leaders.length > 1 && !state.players.some(p => p.tiebreakerWon) && !state.tiebreakerTiedAgain;
         }
 
         function activeDeck() {
@@ -4985,8 +5289,20 @@
             buzzDeltaMs: state.buzzDeltaMs,
             lockedOutIds: state.lockedOutIds,
             refereeIds: state.refereeIds || [],
+            buzzedRefRevealed: !!state.buzzedRefRevealed,
+            hasModerator: hasModerator(),
+            moderators: (state.moderators || []).map(m => ({ id: m.id, name: m.name, online: m.online })),
             answerShown: state.answerShown,
             finaleStep: state.finaleStep,
+            finaleRevealCount: state.finaleRevealCount,
+            finaleRevealTotal: state.lastRevealData?.finaleEntries?.length || 0,
+            finaleRevealBeat: state.finaleRevealBeat,
+            roundSummaryNum: state.roundSummaryNum,
+            deckLength: activeDeck().length,
+            needTiebreak: state.phase === 'podium' && isTiebreakerNeeded(),
+            tiebreakerStillTied: !!(state.inTiebreaker && state.lastRevealData?.tiebreakerStillTied),
+            editionLabel: EDITIONS.find(e => e.id === state.editionMode)?.label || '',
+            roundTitle: q ? (ROUNDS.find(r => r.id === q.round)?.title || '') : '',
             submittedIds: Object.keys(state.submissions),
             wageredIds: Object.keys(state.wagers),
             expectedCount: activePlayersForQuestion().length,
@@ -4997,9 +5313,50 @@
           };
         }
 
+        function buildModeratorBriefing() {
+          const q = currentQuestion();
+          if (!q || state.phase === 'lobby' || state.phase === 'podium') {
+            return { type: 'MOD_BRIEFING', qId: null, phase: state.phase };
+          }
+          let answerText = q.answer || '';
+          let details = null;
+          if (q.type === 'timeline_sort') {
+            answerText = 'Richtige Reihenfolge 2026';
+            details = (q.items || []).map((it, i) => `${i + 1}. ${it.label} (${it.date})`);
+          } else if (q.type === 'timeline_month') {
+            answerText = q.answerLabel || MONTH_FULL[(q.correctMonth || 1) - 1] || '';
+          } else if (q.type === 'estimate' || q.type === 'tiebreaker_estimate') {
+            answerText = `${fmtNum(q.target)} ${q.unit || ''}`.trim();
+          } else if (q.type === 'finale') {
+            answerText = `${String.fromCharCode(65 + q.correctIndex)}: ${q.options[q.correctIndex]}`;
+          }
+          return {
+            type: 'MOD_BRIEFING',
+            qId: q.id,
+            phase: state.phase,
+            typeName: q.type,
+            round: q.round,
+            category: q.category,
+            teaserCategory: q.teaserCategory || q.category,
+            questionText: q.q || q.prompt || '',
+            clues: q.type === 'clues_buzzer' ? q.clues : null,
+            cluePoints: q.type === 'clues_buzzer' ? q.cluePoints : null,
+            options: q.type === 'finale' ? q.options : null,
+            correctIndex: q.type === 'finale' ? q.correctIndex : null,
+            answer: answerText,
+            fact: q.fact || '',
+            details
+          };
+        }
+
         function broadcastState() {
           persist();
-          if (bus) bus.send('host', buildSyncPayload());
+          if (bus) {
+            bus.send('host', buildSyncPayload());
+            if (hasModerator()) {
+              bus.send('mod', buildModeratorBriefing());
+            }
+          }
         }
 
         function ensureBus() {
@@ -5033,6 +5390,17 @@
             pl.online = true;
             if (wasOffline) renderPedestals();
           }
+          const mod = (state.moderators || []).find(m => m.id === pid);
+          if (mod) {
+            const wasOffline = !mod.online;
+            mod.lastSeen = Date.now();
+            mod.online = true;
+            if (wasOffline) {
+              renderHeader();
+              if (state.phase === 'lobby') renderStage();
+              if (state.settingsOpen) renderOverlays();
+            }
+          }
         }
 
         /* ----- Buzz Answer Timer (Optional 10s) ----- */
@@ -5063,7 +5431,7 @@
           if (!state.buzzTimerEnabled) return;
           buzzTimerInterval = setInterval(() => {
             if (state.phase !== 'buzzed') { stopBuzzTimer(); return; }
-            if (state.paused || state.newYearOverlay || state.answerShown) return;
+            if (state.paused || state.newYearOverlay || state.answerShown || state.buzzedRefRevealed) return;
             buzzTimerMs = Math.max(0, buzzTimerMs - 200);
             const whole = Math.ceil(buzzTimerMs / 1000);
             if (whole !== buzzLastWholeSec) {
@@ -5088,10 +5456,60 @@
           if (msg.type === 'JOIN' || msg.type === 'REJOIN') {
             const pid = String(msg.playerId || '').slice(0, 40);
             if (!pid) return;
+            const role = msg.role === 'moderator' ? 'moderator' : 'player';
             const name = String(msg.name || 'Gast').trim().slice(0, 18) || 'Gast';
             const avatar = AVATARS.some(a => a.id === msg.avatar) ? msg.avatar : AVATARS[0].id;
             const color = COLORS.some(c => c.hex === msg.color) ? msg.color : COLORS[0].hex;
+
+            if (role === 'moderator') {
+              const existingPlayer = state.players.find(p => p.id === pid);
+              if (existingPlayer && state.phase === 'lobby') {
+                state.players = state.players.filter(p => p.id !== pid);
+                delete displayedScores[pid];
+              } else if (existingPlayer) {
+                existingPlayer.name = name;
+                existingPlayer.avatar = avatar;
+                existingPlayer.color = color;
+                existingPlayer.online = true;
+                existingPlayer.lastSeen = Date.now();
+                broadcastState();
+                renderPedestals();
+                if (state.settingsOpen) renderOverlays();
+                return;
+              }
+              const existingMod = state.moderators.find(m => m.id === pid);
+              if (existingMod) {
+                existingMod.name = name;
+                existingMod.avatar = avatar;
+                existingMod.color = color;
+                existingMod.online = true;
+                existingMod.lastSeen = Date.now();
+              } else if (state.moderators.length < 4) {
+                state.moderators.push({ id: pid, name, avatar, color, online: true, lastSeen: Date.now() });
+                SoundFX.lobbyPing(color);
+              }
+              broadcastState();
+              renderHeader();
+              renderPedestals();
+              if (state.phase === 'lobby' || state.phase === 'buzzed') renderStage();
+              if (state.settingsOpen) renderOverlays();
+              return;
+            }
+
             const existing = state.players.find(p => p.id === pid);
+            if (state.phase === 'lobby' && state.moderators.some(m => m.id === pid)) {
+              if (existing || state.players.length < 6) {
+                state.moderators = state.moderators.filter(m => m.id !== pid);
+              } else {
+                const mod = state.moderators.find(m => m.id === pid);
+                if (mod) {
+                  mod.online = true;
+                  mod.lastSeen = Date.now();
+                }
+                broadcastState();
+                return;
+              }
+            }
             if (existing) {
               existing.name = name;
               existing.avatar = avatar;
@@ -5104,8 +5522,17 @@
               SoundFX.lobbyPing(color);
             }
             broadcastState();
+            renderHeader();
             renderPedestals();
+            if (state.phase === 'lobby') renderStage();
             if (state.settingsOpen) renderOverlays();
+            return;
+          }
+
+          if (msg.type === 'REQUEST_MOD_BRIEFING') {
+            if (isModeratorId(msg.playerId) && bus) {
+              bus.send('mod', buildModeratorBriefing());
+            }
             return;
           }
 
@@ -5125,7 +5552,8 @@
           }
 
           if (msg.type === 'JUDGE') {
-            if (!state.paused && !state.newYearOverlay && state.phase === 'buzzed' && msg.playerId !== state.buzzedPlayerId) {
+            const canJudge = isModeratorId(msg.playerId) || (!hasModerator() && isPlayerId(msg.playerId));
+            if (!state.paused && !state.newYearOverlay && state.phase === 'buzzed' && canJudge) {
               judgeBuzz(!!msg.correct);
             }
             return;
@@ -5133,22 +5561,38 @@
 
           if (msg.type === 'REQUEST_REF_ANSWER') {
             const q = currentQuestion();
-            if (q && state.phase === 'buzzed' && msg.playerId && msg.playerId !== state.buzzedPlayerId) {
-              if (!state.lockedOutIds.includes(msg.playerId)) state.lockedOutIds.push(msg.playerId);
-              if (!state.refereeIds.includes(msg.playerId)) state.refereeIds.push(msg.playerId);
-              bus.send('host', {
-                type: 'REF_ANSWER',
-                targetPlayerId: msg.playerId,
-                qId: q.id,
-                answer: q.answer
-              });
-              broadcastState();
-              renderPedestals();
+            if (q && state.phase === 'buzzed' && !hasModerator() && msg.playerId) {
+              if (msg.playerId === state.buzzedPlayerId) {
+                state.buzzedRefRevealed = true;
+                stopBuzzTimer();
+                bus.send('host', {
+                  type: 'REF_ANSWER',
+                  targetPlayerId: msg.playerId,
+                  qId: q.id,
+                  answer: q.answer,
+                  fact: q.fact || ''
+                });
+                broadcastState();
+                renderStage();
+              } else if (isPlayerId(msg.playerId)) {
+                if (!state.lockedOutIds.includes(msg.playerId)) state.lockedOutIds.push(msg.playerId);
+                if (!state.refereeIds.includes(msg.playerId)) state.refereeIds.push(msg.playerId);
+                bus.send('host', {
+                  type: 'REF_ANSWER',
+                  targetPlayerId: msg.playerId,
+                  qId: q.id,
+                  answer: q.answer,
+                  fact: q.fact || ''
+                });
+                broadcastState();
+                renderPedestals();
+              }
             }
             return;
           }
 
           if (msg.type === 'REMOTE_CMD') {
+            if (hasModerator() && !isModeratorId(msg.playerId)) return;
             if (msg.cmd === 'toggle_pause') {
               togglePause();
               return;
@@ -5160,6 +5604,19 @@
             if (msg.cmd === 'next_clue') revealNextClue();
             else if (msg.cmd === 'show_answer') showAnswerNow();
             else if (msg.cmd === 'next') advanceFlow();
+            else if (msg.cmd === 'start_tiebreaker') {
+              if ((state.phase === 'podium' && isTiebreakerNeeded()) || (state.phase === 'reveal' && state.inTiebreaker && state.lastRevealData?.tiebreakerStillTied)) {
+                startTiebreaker();
+              }
+            } else if (msg.cmd === 'accept_co_champions') {
+              if ((state.phase === 'podium' && isTiebreakerNeeded()) || (state.phase === 'reveal' && state.inTiebreaker && state.lastRevealData?.tiebreakerStillTied)) {
+                acceptCoChampions();
+              }
+            } else if (msg.cmd === 'start_rematch') {
+              if (state.phase === 'podium' && !isTiebreakerNeeded()) {
+                startRematch();
+              }
+            }
           }
         }
 
@@ -5211,6 +5668,7 @@
               state.phase = 'buzzed';
               state.buzzedPlayerId = winner.playerId;
               state.buzzDeltaMs = deltaMs;
+              state.buzzedRefRevealed = false;
               state.answerShown = false;
               fxBuzzHitId = winner.playerId;
               if (deltaMs !== null && wp) {
@@ -5251,6 +5709,7 @@
               unshownClues: q.type === 'clues_buzzer' && state.cluesShown < 3 ? q.clues.slice(state.cluesShown).map((t, i) => ({ num: state.cluesShown + i + 1, text: t })) : []
             };
             state.phase = 'reveal';
+            state.buzzedRefRevealed = false;
             state.answerShown = true;
             SoundFX.correct();
             broadcastState();
@@ -5275,6 +5734,7 @@
               unshownClues: q.type === 'clues_buzzer' && state.cluesShown < 3 ? q.clues.slice(state.cluesShown).map((t, i) => ({ num: state.cluesShown + i + 1, text: t })) : []
             };
             state.phase = 'reveal';
+            state.buzzedRefRevealed = false;
             broadcastState();
             render();
             return;
@@ -5284,6 +5744,7 @@
           const remaining = state.players.filter(p => !state.lockedOutIds.includes(p.id));
           state.buzzedPlayerId = null;
           state.buzzDeltaMs = null;
+          state.buzzedRefRevealed = false;
           if (remaining.length > 0) {
             state.phase = 'question';
           } else {
@@ -5690,6 +6151,7 @@
           state.buzzDeltaMs = null;
           state.lockedOutIds = [];
           state.refereeIds = [];
+          state.buzzedRefRevealed = false;
           state.answerShown = false;
           state.submissions = {};
           state.wagers = {};
@@ -5730,6 +6192,7 @@
           state.buzzDeltaMs = null;
           state.lockedOutIds = [];
           state.refereeIds = [];
+          state.buzzedRefRevealed = false;
           state.answerShown = false;
           state.submissions = {};
           state.wagers = {};
@@ -5755,7 +6218,7 @@
           state.inTiebreaker = false;
           podiumConfirmReset = false;
           const leaders = Scoring.getLeaders(state.players);
-          const needTiebreak = leaders.length > 1 && !state.players.some(p => p.tiebreakerWon) && !state.tiebreakerTiedAgain;
+          const needTiebreak = isTiebreakerNeeded();
           if (needTiebreak) {
             state.tiebreakerIds = leaders.map(p => p.id);
             SoundFX.suspense();
@@ -5886,10 +6349,29 @@
           if (state.buzzedPlayerId === pid) {
             stopBuzzTimer();
             state.buzzedPlayerId = null;
+            state.buzzedRefRevealed = false;
             state.phase = 'question';
           }
           broadcastState();
           render();
+        }
+
+        function removeModerator(mid) {
+          state.moderators = (state.moderators || []).filter(m => m.id !== mid);
+          broadcastState();
+          render();
+        }
+
+        function renameModerator(mid, newName) {
+          const mod = (state.moderators || []).find(m => m.id === mid);
+          if (!mod) return;
+          const clean = String(newName || '').trim().slice(0, 18);
+          if (clean) {
+            mod.name = clean;
+            broadcastState();
+            renderHeader();
+            if (state.phase === 'lobby' || state.phase === 'buzzed') renderStage();
+          }
         }
 
         function adjustPlayerScore(pid, delta) {
@@ -6090,7 +6572,10 @@
                   <div class="brand-sub">Jahresrückblick 2026</div>
                 </div>
               </div>
-              <div class="host-progress"><strong>${esc(progressText)}</strong></div>
+              <div class="host-progress">
+                <strong>${esc(progressText)}</strong>
+                ${hasModerator() ? `<div class="host-mod-tag">Moderation: ${esc(state.moderators.map(m => m.name).join(', '))}</div>` : ''}
+              </div>
               <div class="host-header-right">
                 <div class="countdown-box ${cd.imminent ? 'imminent' : ''}" id="btn-countdown-fx" title="Klicken für Feuerwerk">
                   <span class="countdown-label" id="cd-label">${esc(cd.label)}</span>
@@ -6267,7 +6752,7 @@
                 <h1 class="lobby-h1">Midnight Gala</h1>
                 <div class="lobby-year">Der große Jahresrückblick</div>
                 <p class="lobby-desc">
-                  Scannt mit euren Smartphones den QR-Code rechts, wählt Name und Emblem – und schon sind eure Handys die Buzzer für fünf festliche Runden quer durch das Jahr 2026.
+                  Scannt mit euren Smartphones den QR-Code rechts, wählt Name und Emblem – als Mitspieler oder optional als Moderator für fünf festliche Runden quer durch das Jahr 2026.
                 </p>
                 <div class="lobby-rounds-strip">${roundsHtml}</div>
                 <div class="lobby-edition-wrap">
@@ -6278,6 +6763,16 @@
                   <button class="btn btn-gold" id="btn-start-show">Show starten →</button>
                   <button class="btn btn-outline" id="btn-lobby-couch">${state.couchMode ? 'Couch-Modus aktiv ✓' : 'Ohne Handys (Couch-Modus)'}</button>
                 </div>
+                ${hasModerator() ? `
+                  <div class="lobby-mod-strip" aria-label="Verbundene Moderatoren">
+                    ${state.moderators.map(m => `
+                      <span class="lobby-mod-pill ${m.online ? '' : 'offline'}">
+                        <span>✦ Moderator: <strong>${esc(m.name)}</strong>${m.online ? '' : ' (offline)'}</span>
+                        <button type="button" class="lobby-mod-kick" data-kick-mid="${esc(m.id)}" title="Moderator entfernen" aria-label="${esc(m.name)} entfernen">×</button>
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : `<div class="lobby-mod-hint">Alle spielen mit · Optional kann jemand per Smartphone als Moderator beitreten.</div>`}
                 <div class="lobby-status-line">
                   <span class="status-dot ${busStatus.connected ? 'live' : 'warn'}" id="host-conn-dot"></span>
                   <span id="host-conn-text">${busStatus.connected ? `Verbunden (${esc(busStatus.brokerName)})` : (state.couchMode ? 'Couch-Modus aktiv' : `Verbinde mit ${esc(busStatus.brokerName)}…`)}</span>
@@ -6541,19 +7036,24 @@
               const timerPct = Math.max(0, Math.min(100, (buzzTimerMs / 10000) * 100));
               const timerSecs = Math.ceil(buzzTimerMs / 1000);
               const timerUrgent = timerSecs <= 3;
-              const timerHtml = state.buzzTimerEnabled && !state.answerShown ? `
+              const timerHtml = state.buzzTimerEnabled && !state.answerShown && !state.buzzedRefRevealed ? `
                 <div class="buzz-timer-wrap">
                   <div class="buzz-timer-bar"><div class="buzz-timer-fill ${timerUrgent ? 'urgent' : ''}" id="buzz-timer-fill" style="width:${timerPct}%"></div></div>
                   <div class="buzz-timer-label tabular ${timerUrgent ? 'urgent' : ''}" id="buzz-timer-label">${buzzTimerMs <= 0 ? 'Zeit um!' : `${timerSecs} Sek.`}</div>
                 </div>
               ` : '';
+              const buzzSubText = (!hasModerator() && state.buzzedRefRevealed)
+                ? '· Prüft Lösung als Schiedsrichter auf dem Handy'
+                : (hasModerator()
+                  ? `· Antwortet laut für ${ptsLabel} · ${esc(state.moderators.map(m => m.name).join(', '))} bewertet`
+                  : `· Antwortet laut für ${ptsLabel}`);
               buzzHtml = `
                 <div class="buzz-banner">
                   <div class="buzz-banner-main">
                     <div class="buzz-banner-avatar" style="background:${esc(bp.color)}">${getAvatarSvg(bp.avatar)}</div>
                     <div>
                       <div class="buzz-banner-name">${esc(bp.name)}</div>
-                      <div class="buzz-banner-sub">${deltaChip} <span>· Antwortet laut für ${ptsLabel}</span></div>
+                      <div class="buzz-banner-sub">${deltaChip} <span>${buzzSubText}</span></div>
                     </div>
                   </div>
                   ${timerHtml}
@@ -6851,7 +7351,7 @@
           });
           const compRanks = Scoring.getCompetitionRanks(sorted);
           const leaders = Scoring.getLeaders(state.players);
-          const needTiebreak = leaders.length > 1 && !state.players.some(p => p.tiebreakerWon) && !state.tiebreakerTiedAgain;
+          const needTiebreak = isTiebreakerNeeded();
 
           // Build visual podium slots (center highest when >= 3)
           const podiumItems = sorted.slice(0, 3).map((p, i) => ({
@@ -6969,6 +7469,18 @@
           } else if (state.settingsOpen) {
             const hist = loadHistory();
             const histStats = QuestionDeck.getStats(hist.playedQuestionIds, hist.playedTiebreakerIds);
+            const modsMgrHtml = hasModerator() ? `
+              <div class="player-mgr-box">
+                <div style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-primary)">Moderatoren verwalten</div>
+                ${state.moderators.map(m => `
+                  <div class="player-mgr-row">
+                    <input type="text" class="player-mgr-name-in" data-rename-mid="${esc(m.id)}" value="${esc(m.name)}" maxlength="18" aria-label="Name von Moderator ${esc(m.name)}">
+                    <span style="font-size:0.74rem;color:${m.online ? '#8DD7B7' : 'var(--amber)'}">${m.online ? 'Online' : 'Offline'}</span>
+                    <button type="button" class="score-nudge-btn" style="border-color:var(--crimson);color:#F5B4BA" data-remove-mid="${esc(m.id)}" title="Moderator entfernen">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '';
             const playersMgrHtml = state.players.length > 0 ? `
               <div class="player-mgr-box">
                 <div style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-primary)">Spieler, Namen &amp; Punkte korrigieren</div>
@@ -7032,6 +7544,7 @@
                       </div>
                       <button class="btn-icon" id="btn-reset-history" ${histStats.played === 0 && histStats.tbPlayed === 0 ? 'disabled style="opacity:0.45;cursor:default"' : ''}>Verlauf löschen</button>
                     </div>
+                    ${modsMgrHtml}
                     ${playersMgrHtml}
                     ${state.confirmReset ? `
                       <div class="confirm-reset-bar">
@@ -7103,6 +7616,12 @@
           document.querySelectorAll('[data-rename-pid]').forEach(inp => {
             inp.addEventListener('change', () => renamePlayer(inp.dataset.renamePid, inp.value));
           });
+          document.querySelectorAll('[data-remove-mid]').forEach(btn => {
+            btn.addEventListener('click', () => removeModerator(btn.dataset.removeMid));
+          });
+          document.querySelectorAll('[data-rename-mid]').forEach(inp => {
+            inp.addEventListener('change', () => renameModerator(inp.dataset.renameMid, inp.value));
+          });
         }
 
         function bindStageEvents() {
@@ -7111,6 +7630,9 @@
           bind('btn-lobby-couch', toggleCouchMode);
           document.querySelectorAll('[data-edition-id]').forEach(btn => {
             btn.addEventListener('click', () => selectEditionMode(btn.dataset.editionId));
+          });
+          document.querySelectorAll('[data-kick-mid]').forEach(btn => {
+            btn.addEventListener('click', () => removeModerator(btn.dataset.kickMid));
           });
           bind('btn-begin-round', startCurrentQuestion);
           bind('btn-show-answer', showAnswerNow);
@@ -7241,6 +7763,7 @@
         presenceTimer = setInterval(() => {
           const now = Date.now();
           let changed = false;
+          let modChanged = false;
           for (const p of state.players) {
             if (p.isLocal) continue;
             const shouldBeOnline = !p.lastSeen || (now - p.lastSeen) < 70000;
@@ -7249,7 +7772,20 @@
               changed = true;
             }
           }
+          for (const m of (state.moderators || [])) {
+            const shouldBeOnline = !m.lastSeen || (now - m.lastSeen) < 70000;
+            if (m.online !== shouldBeOnline) {
+              m.online = shouldBeOnline;
+              modChanged = true;
+            }
+          }
           if (changed) renderPedestals();
+          if (modChanged) {
+            renderHeader();
+            if (state.phase === 'lobby') renderStage();
+            if (state.settingsOpen) renderOverlays();
+            broadcastState();
+          }
         }, 15000);
 
         ensureBus();
@@ -7295,8 +7831,9 @@
         let draftName = profile?.name || '';
         let draftAvatar = profile?.avatar || AVATARS[Math.floor(Math.random() * AVATARS.length)].id;
         let draftColor = profile?.color || COLORS[Math.floor(Math.random() * COLORS.length)].hex;
+        let draftRole = profile?.role === 'moderator' ? 'moderator' : 'player';
 
-        let sync = { phase: 'lobby', players: [], lockedOutIds: [], refereeIds: [], submittedIds: [], wageredIds: [], tiebreakerIds: [], expectedCount: 0, q: null, paused: false };
+        let sync = { phase: 'lobby', players: [], moderators: [], hasModerator: false, buzzedRefRevealed: false, lockedOutIds: [], refereeIds: [], submittedIds: [], wageredIds: [], tiebreakerIds: [], expectedCount: 0, q: null, paused: false };
         let connLive = false;
         let clockOffset = 0; // hostNow - clientNow
         let clockSamples = [];
@@ -7313,12 +7850,46 @@
         // Ephemeral UI/FX state
         let shellMounted = false;
         let lastBodyKey = '';
-        let refereeAnswer = null; // { qId, answer }
+        let refereeAnswer = null; // { qId, answer, fact }
+        let modBriefing = null;
+        let lastModBriefingReqAt = 0;
         let lastMovedOrigIdx = null;
         let lastMovedDir = null;
         let prevAmWinner = false;
         let prevAmLockedOut = false;
         let fxBuzzStatusCls = '';
+
+        function isModeratorRole() {
+          return profile?.role === 'moderator';
+        }
+
+        function requestModBriefingIfNeeded() {
+          if (!isModeratorRole() || !sync.q) return;
+          if ((!modBriefing || modBriefing.qId !== sync.q.id) && (Date.now() - lastModBriefingReqAt > 1200)) {
+            lastModBriefingReqAt = Date.now();
+            bus.send('client', { type: 'REQUEST_MOD_BRIEFING', playerId: profile.playerId });
+          }
+        }
+
+        function switchLobbyRole(nextRole) {
+          if (!profile || sync.phase !== 'lobby') return;
+          if (nextRole !== 'player' && nextRole !== 'moderator') return;
+          if (profile.role === nextRole) return;
+          profile = {
+            ...profile,
+            role: nextRole,
+            avatar: nextRole === 'moderator' ? 'crown' : (profile.avatar || AVATARS[0].id),
+            color: nextRole === 'moderator' ? '#D4AF37' : (profile.color || COLORS[0].hex)
+          };
+          saveProfile(profile);
+          draftRole = nextRole;
+          modBriefing = null;
+          refereeAnswer = null;
+          shellMounted = false;
+          lastBodyKey = '';
+          sendJoin('JOIN');
+          render();
+        }
 
         function myScore() {
           if (!profile) return 0;
@@ -7349,7 +7920,9 @@
           const amWinner = sync.buzzedPlayerId === profile.playerId;
           const amLocked = (sync.lockedOutIds || []).includes(profile.playerId);
           const refKey = refereeAnswer && q && refereeAnswer.qId === q.id ? refereeAnswer.qId : '';
-          return [
+          const parts = [
+            isModeratorRole() ? 'MOD' : 'PL',
+            sync.hasModerator ? 'HM' : 'NM',
             sync.paused ? 'P' : 'A',
             sync.phase,
             q ? q.id : '',
@@ -7358,11 +7931,27 @@
             sync.buzzedPlayerId || '',
             amWinner ? 'W' : '',
             amLocked ? 'L' : '',
+            sync.answerShown ? 'AS' : '',
+            sync.buzzedRefRevealed ? 'BR' : '',
             sync.finaleStep || '',
             alreadyDone ? 'D' : 'O',
             isTiebreakerSpectator() ? 'S' : 'C',
             refKey
-          ].join('|');
+          ];
+          if (isModeratorRole()) {
+            parts.push(
+              (sync.players || []).map(p => `${p.id}:${p.online ? 1 : 0}:${p.score}`).join(','),
+              (sync.submittedIds || []).length,
+              (sync.wageredIds || []).length,
+              (sync.lockedOutIds || []).length,
+              sync.finaleRevealCount || 0,
+              sync.finaleRevealBeat || '',
+              sync.needTiebreak ? 'TB' : '',
+              sync.tiebreakerStillTied ? 'TST' : '',
+              modBriefing ? `${modBriefing.qId || ''}:${modBriefing.phase || ''}` : ''
+            );
+          }
+          return parts.join('|');
         }
 
         function getWaitingProgressText() {
@@ -7386,6 +7975,13 @@
             updatePlayerConnDot();
           },
           onMessage: (topic, msg) => {
+            if (topic.endsWith('/mod')) {
+              if (isModeratorRole() && msg.type === 'MOD_BRIEFING') {
+                modBriefing = msg;
+                renderMainAndRemote(false);
+              }
+              return;
+            }
             if (!topic.endsWith('/host')) return;
             if (msg.type === 'PONG' && profile && msg.playerId === profile.playerId) {
               const rtt = Date.now() - msg.t0;
@@ -7398,7 +7994,7 @@
               return;
             }
             if (msg.type === 'REF_ANSWER' && profile && msg.targetPlayerId === profile.playerId) {
-              refereeAnswer = { qId: msg.qId, answer: msg.answer };
+              refereeAnswer = { qId: msg.qId, answer: msg.answer, fact: msg.fact || '' };
               renderMainAndRemote(true);
               return;
             }
@@ -7429,6 +8025,12 @@
               // Never disturb Join screen typing when STATE_SYNC arrives!
               if (!profile) {
                 updatePlayerConnDot();
+                return;
+              }
+
+              if (isModeratorRole()) {
+                requestModBriefingIfNeeded();
+                syncPlayerUI();
                 return;
               }
 
@@ -7467,7 +8069,8 @@
             playerId: profile.playerId,
             name: profile.name,
             avatar: profile.avatar,
-            color: profile.color
+            color: profile.color,
+            role: profile.role || 'player'
           });
         }
 
@@ -7493,40 +8096,308 @@
         }, 20000);
 
         function renderJoinScreen() {
+          const reconnectRoleTag = savedLocalProfile?.role === 'moderator' ? ' (Moderator)' : '';
           const reconnectBanner = savedLocalProfile ? `
             <div style="margin-bottom:18px;padding:12px 14px;border:1px solid var(--gold-primary);border-radius:var(--radius-sm);background:rgba(212,175,55,0.1);text-align:center">
               <div style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-light);margin-bottom:8px">Bereits in Raum ${esc(joinCodeParam)} gewesen?</div>
-              <button type="button" class="btn btn-gold" id="btn-quick-rejoin" style="width:100%;padding:11px">Als „${esc(savedLocalProfile.name)}“ wieder verbinden →</button>
+              <button type="button" class="btn btn-gold" id="btn-quick-rejoin" style="width:100%;padding:11px">Als „${esc(savedLocalProfile.name)}“${reconnectRoleTag} wieder verbinden →</button>
             </div>
           ` : '';
+
+          const isModDraft = draftRole === 'moderator';
+          const playerPickersHtml = isModDraft ? `
+            <div class="mod-join-note">
+              Als Moderator spielst du nicht um Punkte mit. Du siehst alle Musterlösungen, Fakten und Hinweise exklusiv auf deinem Handy, bewertest Buzzer-Antworten und steuerst die TV-Bühne.
+            </div>
+          ` : `
+            <div class="field-label">Emblem wählen</div>
+            <div class="picker-grid">
+              ${AVATARS.map(a => `<button type="button" class="avatar-pick ${draftAvatar === a.id ? 'selected' : ''}" data-avatar="${a.id}" aria-label="${a.label}">${a.svg}</button>`).join('')}
+            </div>
+
+            <div class="field-label">Akzentfarbe</div>
+            <div class="picker-grid">
+              ${COLORS.map(c => `<button type="button" class="color-pick ${draftColor === c.hex ? 'selected' : ''}" data-color="${c.hex}" style="background:${c.hex}" aria-label="${c.label}"></button>`).join('')}
+            </div>
+          `;
 
           return `
             <div class="player-shell" style="justify-content:center">
               <div class="deco-frame join-card">
                 ${cornerBracketsHTML()}
                 <div class="join-title">Midnight Gala</div>
-                <div class="join-sub">Raum <strong style="color:var(--gold-light);letter-spacing:0.16em">${esc(joinCodeParam)}</strong> · Smartphone-Buzzer</div>
+                <div class="join-sub">Raum <strong style="color:var(--gold-light);letter-spacing:0.16em">${esc(joinCodeParam)}</strong> · Smartphone-Steuerung</div>
                 ${reconnectBanner}
+                <div class="field-label">Rolle wählen</div>
+                <div class="role-picker-grid" role="group" aria-label="Rolle wählen">
+                  <button type="button" class="role-option ${!isModDraft ? 'selected' : ''}" data-role="player" aria-pressed="${!isModDraft ? 'true' : 'false'}">
+                    <span class="role-option-title">Mitspieler</span>
+                    <span class="role-option-desc">Spielt um Punkte · Buzzer &amp; Tipps</span>
+                  </button>
+                  <button type="button" class="role-option ${isModDraft ? 'selected' : ''}" data-role="moderator" aria-pressed="${isModDraft ? 'true' : 'false'}">
+                    <span class="role-option-title">Moderator</span>
+                    <span class="role-option-desc">Leitet Show · Sieht alle Lösungen</span>
+                  </button>
+                </div>
+
                 <label class="field-label" for="join-name">${savedLocalProfile ? 'Oder als neuer Gast: Name' : 'Dein Name'}</label>
-                <input class="text-input" id="join-name" type="text" maxlength="18" placeholder="z. B. Anna" value="${esc(draftName)}" autocomplete="given-name">
+                <input class="text-input" id="join-name" type="text" maxlength="18" placeholder="${isModDraft ? 'z. B. Max' : 'z. B. Anna'}" value="${esc(draftName)}" autocomplete="given-name">
 
-                <div class="field-label">Emblem wählen</div>
-                <div class="picker-grid">
-                  ${AVATARS.map(a => `<button type="button" class="avatar-pick ${draftAvatar === a.id ? 'selected' : ''}" data-avatar="${a.id}" aria-label="${a.label}">${a.svg}</button>`).join('')}
-                </div>
+                ${playerPickersHtml}
 
-                <div class="field-label">Akzentfarbe</div>
-                <div class="picker-grid">
-                  ${COLORS.map(c => `<button type="button" class="color-pick ${draftColor === c.hex ? 'selected' : ''}" data-color="${c.hex}" style="background:${c.hex}" aria-label="${c.label}"></button>`).join('')}
-                </div>
-
-                <button class="btn btn-gold" id="btn-join-submit" style="width:100%;margin-top:24px;padding:15px">Beitreten →</button>
+                <button class="btn btn-gold" id="btn-join-submit" style="width:100%;margin-top:24px;padding:15px">${isModDraft ? 'Als Moderator beitreten →' : 'Als Mitspieler beitreten →'}</button>
               </div>
             </div>
           `;
         }
 
+        function renderModeratorBody() {
+          if (sync.paused) {
+            return `
+              <div class="mod-panel">
+                <div class="player-card-status">
+                  <h3>Kurze Pause</h3>
+                  <p>Die TV-Bühne pausiert. Punkte und Verbindungen bleiben gesichert.</p>
+                </div>
+                <div class="mod-actions">
+                  <button type="button" class="btn btn-gold" data-rcmd="toggle_pause">Show fortsetzen ▶</button>
+                </div>
+              </div>
+            `;
+          }
+
+          const players = sync.players || [];
+          const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+
+          if (sync.phase === 'lobby') {
+            const chipsHtml = players.length > 0
+              ? `<div class="mod-players-chips">${players.map(p => `<span class="mod-player-chip ${p.online ? 'done' : ''}"><span class="mod-dot" style="background:${esc(p.color)}"></span>${esc(p.name)}${p.online ? '' : ' (offline)'}</span>`).join('')}</div>`
+              : `<p style="font-size:0.84rem;color:var(--ivory-muted);margin-top:8px">Noch keine Mitspieler verbunden – startet sonst im Couch-Modus.</p>`;
+            return `
+              <div class="mod-panel">
+                <div class="mod-section-card">
+                  <div class="referee-answer-kicker">Moderator-Pult · Lobby</div>
+                  <div style="font-family:var(--font-display);font-size:1.15rem;color:var(--gold-light);margin-top:4px">${esc(sync.editionLabel || 'Midnight Gala 2026')}</div>
+                  <div style="font-size:0.82rem;color:var(--ivory-soft);margin-top:6px">Verbundene Mitspieler: <strong>${players.length}</strong></div>
+                  ${chipsHtml}
+                </div>
+                <div class="mod-actions">
+                  <button type="button" class="btn btn-gold" data-rcmd="next">Show starten →</button>
+                  ${players.length < 6
+                    ? `<button type="button" class="btn btn-outline role-switch-btn" id="btn-switch-role" data-switch-role="player">Als Mitspieler wechseln</button>`
+                    : `<button type="button" class="btn btn-outline role-switch-btn" disabled title="Maximal 6 Mitspieler">Max. 6 Mitspieler erreicht</button>`}
+                </div>
+              </div>
+            `;
+          }
+
+          if (sync.phase === 'round_intro') {
+            const rNum = sync.q?.round || '';
+            return `
+              <div class="mod-panel">
+                <div class="mod-section-card" style="text-align:center">
+                  <div class="referee-answer-kicker">Runde ${esc(rNum)} von 5</div>
+                  <div style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold-light);margin-top:6px">${esc(sync.roundTitle || 'Neue Runde')}</div>
+                  <p style="font-size:0.86rem;color:var(--ivory-soft);margin-top:8px">Erkläre kurz die Regeln und starte dann die erste Frage.</p>
+                </div>
+                <div class="mod-actions">
+                  <button type="button" class="btn btn-gold" data-rcmd="next">Runde starten →</button>
+                </div>
+              </div>
+            `;
+          }
+
+          if (sync.phase === 'round_summary') {
+            const sumNum = sync.roundSummaryNum || 1;
+            const listHtml = sortedPlayers.map((p, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--gold-hairline);font-size:0.9rem">
+                <span><strong>${i + 1}.</strong> ${esc(p.name)}</span>
+                <span class="tabular" style="color:var(--gold-light);font-weight:700">${fmtPts(p.score)} Pkt.</span>
+              </div>
+            `).join('');
+            return `
+              <div class="mod-panel">
+                <div class="mod-section-card">
+                  <div class="referee-answer-kicker">Zwischenstand nach Runde ${esc(sumNum)}</div>
+                  <div style="margin-top:8px">${listHtml || '<span style="color:var(--ivory-muted)">Keine Spieler</span>'}</div>
+                </div>
+                <div class="mod-actions">
+                  <button type="button" class="btn btn-gold" data-rcmd="next">Zu Runde ${sumNum + 1} →</button>
+                </div>
+              </div>
+            `;
+          }
+
+          if (sync.phase === 'podium') {
+            const listHtml = sortedPlayers.map((p, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--gold-hairline);font-size:0.9rem">
+                <span><strong>${i + 1}.</strong> ${esc(p.name)}</span>
+                <span class="tabular" style="color:var(--gold-light);font-weight:700">${fmtPts(p.score)} Pkt.</span>
+              </div>
+            `).join('');
+            return `
+              <div class="mod-panel">
+                <div class="mod-section-card">
+                  <div class="referee-answer-kicker">Finale &amp; Siegerehrung</div>
+                  <div style="font-family:var(--font-display);font-size:1.22rem;color:var(--gold-light);margin-top:4px">${sync.needTiebreak ? 'Gleichstand auf Platz 1!' : 'Midnight Gala 2026 beendet'}</div>
+                  <div style="margin-top:8px">${listHtml}</div>
+                </div>
+                <div class="mod-actions">
+                  ${sync.needTiebreak
+                    ? `<button type="button" class="btn btn-gold" data-rcmd="start_tiebreaker">Tiebreaker starten →</button>
+                       <button type="button" class="btn btn-outline" data-rcmd="accept_co_champions">Als Co-Champions feiern</button>`
+                    : `<button type="button" class="btn btn-gold" data-rcmd="start_rematch">Revanche (neue Fragen) →</button>`}
+                </div>
+              </div>
+            `;
+          }
+
+          const q = sync.q;
+          const b = (modBriefing && q && modBriefing.qId === q.id) ? modBriefing : null;
+          const answerCardHtml = b ? `
+            <div class="mod-answer-card">
+              <div class="referee-answer-kicker">Musterlösung · Nur für Moderator</div>
+              <div class="referee-answer-text">${esc(b.answer)}</div>
+              ${Array.isArray(b.details) && b.details.length ? `<div class="mod-answer-details">${b.details.map(line => `<div>${esc(line)}</div>`).join('')}</div>` : ''}
+              ${b.fact ? `<div class="referee-answer-fact">${esc(b.fact)}</div>` : ''}
+            </div>
+          ` : `
+            <div class="mod-answer-card">
+              <div class="referee-answer-kicker">Musterlösung · Nur für Moderator</div>
+              <div class="referee-answer-text" style="color:var(--ivory-muted)">Lade Lösung…</div>
+            </div>
+          `;
+
+          if (sync.phase === 'reveal') {
+            return `
+              <div class="mod-panel">
+                <div class="buzzer-meta" style="text-align:center">${esc(q?.category || 'Auflösung')}</div>
+                ${answerCardHtml}
+                <div class="mod-actions">
+                  ${sync.inTiebreaker && sync.tiebreakerStillTied
+                    ? `<button type="button" class="btn btn-gold" data-rcmd="start_tiebreaker">Nochmal schätzen</button>
+                       <button type="button" class="btn btn-outline" data-rcmd="accept_co_champions">Als Co-Champions feiern →</button>`
+                    : `<button type="button" class="btn btn-gold" data-rcmd="next">Weiter →</button>`}
+                </div>
+              </div>
+            `;
+          }
+
+          if (!q) {
+            return `<div class="player-card-status"><h3>Bereit</h3><p>Warte auf die nächste Frage…</p></div>`;
+          }
+
+          // Buzzer rounds (R1 & R3)
+          if (q.type === 'buzzer' || q.type === 'clues_buzzer') {
+            if (sync.phase === 'buzzed') {
+              const deltaTxt = sync.buzzDeltaMs !== null && sync.buzzDeltaMs !== undefined
+                ? `+${(sync.buzzDeltaMs / 1000).toFixed(2).replace('.', ',')} s schneller · `
+                : '';
+              const remainingCount = players.filter(p => p.id !== sync.buzzedPlayerId && !(sync.lockedOutIds || []).includes(p.id)).length;
+              const wrongTxt = (sync.answerShown || remainingCount === 0) ? 'Falsch ✗ (Beenden)' : 'Falsch ✗ (Nachbuzzern)';
+              return `
+                <div class="mod-panel">
+                  <div class="mod-buzz-alert">
+                    <div class="referee-answer-kicker">Buzzer gedrückt</div>
+                    <div class="mod-buzz-name">${esc(sync.buzzedPlayerName)} hat gebuzzert!</div>
+                    <div style="font-size:0.8rem;color:var(--ivory-soft);margin-top:4px">${deltaTxt}${q.points} Pkt.</div>
+                  </div>
+                  ${answerCardHtml}
+                  <div class="judge-buttons">
+                    <button type="button" class="btn btn-emerald" id="btn-p-judge-ok">Richtig ✓</button>
+                    <button type="button" class="btn btn-crimson" id="btn-p-judge-no">${wrongTxt}</button>
+                  </div>
+                  ${!sync.answerShown ? `<button type="button" class="btn btn-outline" data-rcmd="show_answer">Lösung auf TV zeigen</button>` : ''}
+                </div>
+              `;
+            }
+
+            const cluesShown = sync.cluesShown || 1;
+            const lockedChips = (sync.lockedOutIds || []).length > 0
+              ? `<div class="mod-players-chips">${players.filter(p => (sync.lockedOutIds || []).includes(p.id)).map(p => `<span class="mod-player-chip locked">✕ ${esc(p.name)}</span>`).join('')}</div>`
+              : '';
+            const contentCard = q.type === 'clues_buzzer' && b && Array.isArray(b.clues) ? `
+              <div class="mod-section-card">
+                <div class="referee-answer-kicker">${esc(q.category)} · ${q.points} Pkt.</div>
+                <div class="mod-question-text" style="margin-top:6px;font-weight:600">${esc(b.questionText)}</div>
+                <div class="mod-clue-list">
+                  ${b.clues.map((clue, idx) => {
+                    const visible = idx < cluesShown;
+                    const pts = b.cluePoints ? b.cluePoints[idx] : '';
+                    return `
+                      <div class="mod-clue-row ${visible ? '' : 'is-hidden'}">
+                        <div class="mod-clue-head"><span>Hinweis ${idx + 1}${pts ? ` · ${pts} Pkt.` : ''}</span><span>${visible ? 'Sichtbar auf TV' : 'Noch verdeckt'}</span></div>
+                        <div>${esc(clue)}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                ${lockedChips}
+              </div>
+            ` : `
+              <div class="mod-section-card">
+                <div class="referee-answer-kicker">${esc(q.category)} · ${q.points} Pkt.</div>
+                <div class="mod-question-text" style="margin-top:6px">${esc(b?.questionText || q.promptShort || '')}</div>
+                ${lockedChips}
+              </div>
+            `;
+            const nextCluePts = b?.cluePoints?.[cluesShown] || '';
+            return `
+              <div class="mod-panel">
+                ${contentCard}
+                ${answerCardHtml}
+                <div class="mod-actions">
+                  ${q.type === 'clues_buzzer' && cluesShown < 3 ? `<button type="button" class="btn btn-gold" data-rcmd="next_clue">Hinweis ${cluesShown + 1} aufdecken${nextCluePts ? ` (${nextCluePts} Pkt.)` : ''}</button>` : ''}
+                  <button type="button" class="btn btn-outline" data-rcmd="show_answer">Lösung auf TV auflösen</button>
+                </div>
+              </div>
+            `;
+          }
+
+          // Secret rounds (timeline_sort, timeline_month, estimate, tiebreaker_estimate, finale)
+          const isWager = q.type === 'finale' && sync.finaleStep === 'wager';
+          const isFinaleReveal = q.type === 'finale' && sync.finaleStep === 'reveal';
+          const doneIds = isWager ? (sync.wageredIds || []) : (sync.submittedIds || []);
+          const eligiblePlayers = (sync.inTiebreaker && (sync.tiebreakerIds || []).length > 0)
+            ? players.filter(p => sync.tiebreakerIds.includes(p.id))
+            : players;
+          const doneCount = eligiblePlayers.filter(p => doneIds.includes(p.id)).length;
+          const progressChips = eligiblePlayers.map(p => {
+            const done = doneIds.includes(p.id);
+            return `<span class="mod-player-chip ${done ? 'done' : ''}"><span class="mod-dot" style="background:${esc(p.color)}"></span>${done ? '✓' : '…'} ${esc(p.name)}</span>`;
+          }).join('');
+
+          let actionHtml = '';
+          if (isWager) {
+            actionHtml = `<button type="button" class="btn btn-gold" data-rcmd="show_answer">Finalfrage zeigen →</button>`;
+          } else if (isFinaleReveal) {
+            const more = (sync.finaleRevealCount || 0) < (sync.finaleRevealTotal || 0);
+            const btnTxt = sync.finaleRevealBeat === 'wager'
+              ? 'Ergebnis zeigen →'
+              : (more ? 'Nächsten Spieler enthüllen →' : 'Zur Siegerehrung →');
+            actionHtml = `<button type="button" class="btn btn-gold" data-rcmd="next">${btnTxt}</button>`;
+          } else {
+            actionHtml = `<button type="button" class="btn btn-outline" data-rcmd="show_answer">Jetzt auflösen →</button>`;
+          }
+
+          return `
+            <div class="mod-panel">
+              <div class="mod-section-card">
+                <div class="referee-answer-kicker">${esc(isWager ? 'Runde 5 · Einsatz' : q.category)}</div>
+                <div class="mod-question-text" style="margin-top:6px">${esc(isWager ? (b?.teaserCategory || q.teaserCategory) : (b?.questionText || q.promptShort || ''))}</div>
+                ${!isFinaleReveal ? `
+                  <div style="font-size:0.82rem;color:var(--gold-light);margin-top:10px" class="tabular">${doneCount} von ${eligiblePlayers.length} ${isWager ? 'Einsätzen' : 'Antworten'} eingeloggt</div>
+                  <div class="mod-players-chips">${progressChips}</div>
+                ` : ''}
+              </div>
+              ${answerCardHtml}
+              <div class="mod-actions">${actionHtml}</div>
+            </div>
+          `;
+        }
+
         function renderControllerBody() {
+          if (isModeratorRole()) return renderModeratorBody();
           if (sync.paused) {
             return `<div class="player-card-status"><h3>Kurze Pause</h3><p>Zum Wohl! Gleich geht die Gala weiter.</p></div>`;
           }
@@ -7539,6 +8410,7 @@
                   <span class="buzzer-sublabel">Buzzer auf dem TV testen</span>
                 </button>
                 <p style="font-size:0.84rem;color:var(--ivory-muted);text-align:center">Wartet kurz, bis die Show auf dem Fernseher gestartet wird.</p>
+                <button type="button" class="btn btn-outline role-switch-btn" id="btn-switch-role" data-switch-role="moderator">Stattdessen als Moderator wechseln</button>
               </div>
             `;
           }
@@ -7568,6 +8440,8 @@
             const amLockedOut = (sync.lockedOutIds || []).includes(profile.playerId);
             const amReferee = (sync.refereeIds || []).includes(profile.playerId);
             const someoneElse = sync.buzzedPlayerId && !amWinner;
+            const hasMod = !!sync.hasModerator;
+            const modNames = (sync.moderators || []).map(m => m.name).join(', ');
             let cls = 'buzzer-btn', lbl = 'BUZZ', sub = `${q.points} Punkte`, disabled = false;
             if (amWinner) { cls += ' is-winner'; lbl = 'DRAN!'; sub = 'Antworte jetzt laut'; disabled = true; }
             else if (amLockedOut) { cls += ' is-blocked'; lbl = amReferee ? 'SCHIRI' : 'GESPERRT'; sub = amReferee ? 'Prüft die Antwort' : 'Nächste Frage wieder'; disabled = true; }
@@ -7576,25 +8450,64 @@
             if (fxBuzzStatusCls) cls += ` ${fxBuzzStatusCls}`;
 
             let judgeHtml = '';
-            if (someoneElse) {
+            if (hasMod) {
+              if (amWinner) {
+                judgeHtml = `<div class="mod-wait-note">Moderator ${esc(modNames)} prüft deine Antwort.</div>`;
+              } else if (someoneElse) {
+                judgeHtml = `<div class="mod-wait-note">Moderator ${esc(modNames)} bewertet ${esc(sync.buzzedPlayerName)}.</div>`;
+              }
+            } else if (amWinner) {
+              const hasRefAns = refereeAnswer && refereeAnswer.qId === q.id;
+              if (hasRefAns) {
+                judgeHtml = `
+                  <div class="judge-box self-referee-box">
+                    <div class="referee-answer-card">
+                      <div class="referee-answer-kicker">Musterlösung · Nur auf deinem Handy</div>
+                      <div class="referee-answer-text">${esc(refereeAnswer.answer)}</div>
+                      ${refereeAnswer.fact ? `<div class="referee-answer-fact">${esc(refereeAnswer.fact)}</div>` : ''}
+                    </div>
+                    <div class="judge-title" style="margin-top:12px">Deine Antwort bewerten</div>
+                    <div class="judge-buttons">
+                      <button class="btn btn-emerald" id="btn-p-judge-ok">Richtig ✓</button>
+                      <button class="btn btn-crimson" id="btn-p-judge-no">Falsch ✗</button>
+                    </div>
+                  </div>
+                `;
+              } else {
+                judgeHtml = `
+                  <div class="judge-box self-referee-box">
+                    <div class="judge-title">Schiedsrichter · Lösung prüfen</div>
+                    <div class="referee-hint">Antworte zuerst laut – decke danach die Lösung nur auf deinem Handy auf. Das TV bleibt für Nachbuzzern spoilerfrei.</div>
+                    <button type="button" class="referee-btn-primary" id="btn-p-referee">Lösung als Schiedsrichter aufdecken</button>
+                    ${sync.answerShown ? `
+                      <div class="judge-buttons" style="margin-top:10px">
+                        <button class="btn btn-emerald" id="btn-p-judge-ok">Richtig ✓</button>
+                        <button class="btn btn-crimson" id="btn-p-judge-no">Falsch ✗</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }
+            } else if (someoneElse) {
               const hasRefAns = refereeAnswer && refereeAnswer.qId === q.id;
               const refBlock = hasRefAns ? `
                 <div class="referee-area">
                   <div class="referee-answer-card">
                     <div class="referee-answer-kicker">Musterlösung · Nur auf deinem Handy</div>
                     <div class="referee-answer-text">${esc(refereeAnswer.answer)}</div>
+                    ${refereeAnswer.fact ? `<div class="referee-answer-fact">${esc(refereeAnswer.fact)}</div>` : ''}
                   </div>
                 </div>
               ` : `
                 <div class="referee-area">
                   <button type="button" class="referee-btn" id="btn-p-referee">
-                    ${amLockedOut ? 'Musterlösung nur hier prüfen' : 'Als Schiedsrichter Lösung nur hier prüfen (sperrt dich)'}
+                    ${amLockedOut ? 'Musterlösung nur hier prüfen' : 'Lösung stattdessen hier prüfen (sperrt dich)'}
                   </button>
                 </div>
               `;
               judgeHtml = `
                 <div class="judge-box">
-                  <div class="judge-title">Bewertung für ${esc(sync.buzzedPlayerName)}</div>
+                  <div class="judge-title">${sync.buzzedRefRevealed ? `${esc(sync.buzzedPlayerName)} prüft als Schiedsrichter` : `Bewertung für ${esc(sync.buzzedPlayerName)}`}</div>
                   <div class="judge-buttons">
                     <button class="btn btn-emerald" id="btn-p-judge-ok">Richtig ✓</button>
                     <button class="btn btn-crimson" id="btn-p-judge-no">Falsch ✗</button>
@@ -7734,6 +8647,18 @@
         }
 
         function renderRemoteDrawerHTML() {
+          if (isModeratorRole()) {
+            return `
+              <div class="mod-footer-bar">
+                <span style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ivory-muted)">Moderator-Steuerung aktiv</span>
+                <button type="button" class="btn-icon ${sync.paused ? 'active' : ''}" data-rcmd="toggle_pause">${sync.paused ? 'Fortsetzen ▶' : 'Pause ❚❚'}</button>
+              </div>
+            `;
+          }
+          if (sync.hasModerator) {
+            const modNames = (sync.moderators || []).map(m => m.name).join(', ');
+            return `<div class="player-mod-footer">Moderation: ${esc(modNames)}</div>`;
+          }
           const canClue = !sync.paused && sync.phase === 'question' && sync.q?.type === 'clues_buzzer' && (sync.cluesShown || 1) < 3;
           const canShowAns = !sync.paused && (sync.phase === 'question' || sync.phase === 'buzzed') && !(sync.q?.type === 'finale' && sync.finaleStep === 'reveal');
           const canNext = !sync.paused && (sync.phase === 'lobby' || sync.phase === 'round_intro' || sync.phase === 'reveal' || sync.phase === 'round_summary' || (sync.phase === 'question' && sync.q?.type === 'finale' && sync.finaleStep === 'reveal'));
@@ -7755,6 +8680,9 @@
         function ensurePlayerShell() {
           if (shellMounted && document.getElementById('p-main-slot')) return;
           shellMounted = true;
+          const pillHtml = isModeratorRole()
+            ? `<div class="player-score-pill is-mod-pill" id="p-score-pill">MODERATOR</div>`
+            : `<div class="player-score-pill tabular" id="p-score-pill">${fmtPts(myScore())} Pkt.</div>`;
           root.innerHTML = `
             <div class="player-shell">
               <header class="player-header">
@@ -7768,7 +8696,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="player-score-pill tabular" id="p-score-pill">${fmtPts(myScore())} Pkt.</div>
+                ${pillHtml}
               </header>
               <main class="player-main" id="p-main-slot"></main>
               <footer class="remote-drawer" id="p-remote-slot"></footer>
@@ -7779,7 +8707,15 @@
         function patchHeaderAndWaiting() {
           updatePlayerConnDot();
           const sp = document.getElementById('p-score-pill');
-          if (sp) sp.textContent = `${fmtPts(myScore())} Pkt.`;
+          if (sp) {
+            if (isModeratorRole()) {
+              sp.className = 'player-score-pill is-mod-pill';
+              sp.textContent = 'MODERATOR';
+            } else {
+              sp.className = 'player-score-pill tabular';
+              sp.textContent = `${fmtPts(myScore())} Pkt.`;
+            }
+          }
           const wp = document.getElementById('p-wait-progress');
           if (wp) wp.textContent = getWaitingProgressText();
           const remSlot = document.getElementById('p-remote-slot');
@@ -7829,6 +8765,15 @@
           }
           const nameIn = document.getElementById('join-name');
           if (nameIn) nameIn.addEventListener('input', () => { draftName = nameIn.value; });
+          document.querySelectorAll('[data-role]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const nextRole = btn.dataset.role === 'moderator' ? 'moderator' : 'player';
+              if (draftRole === nextRole) return;
+              draftRole = nextRole;
+              root.innerHTML = renderJoinScreen();
+              bindJoinEvents();
+            });
+          });
           document.querySelectorAll('[data-avatar]').forEach(btn => {
             btn.addEventListener('click', () => {
               draftAvatar = btn.dataset.avatar;
@@ -7848,10 +8793,14 @@
               return;
             }
             SoundFX.unlock();
+            const isMod = draftRole === 'moderator';
             saveProfile({
               playerId: `p-${Math.random().toString(36).slice(2, 10)}-${Date.now().toString(36)}`,
               roomCode: joinCodeParam,
-              name, avatar: draftAvatar, color: draftColor
+              name,
+              role: draftRole,
+              avatar: isMod ? 'crown' : draftAvatar,
+              color: isMod ? '#D4AF37' : draftColor
             });
             sendJoin('JOIN');
             sendClockPing();
@@ -7874,15 +8823,31 @@
               }
             });
           }
-          document.querySelectorAll('[data-rcmd]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              if (btn.disabled) return;
-              bus.send('client', { type: 'REMOTE_CMD', playerId: profile.playerId, cmd: btn.dataset.rcmd });
+          const remSlot = document.getElementById('p-remote-slot');
+          if (remSlot) {
+            remSlot.querySelectorAll('[data-rcmd]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                if (btn.disabled) return;
+                bus.send('client', { type: 'REMOTE_CMD', playerId: profile.playerId, cmd: btn.dataset.rcmd });
+              });
             });
-          });
+          }
         }
 
         function bindControllerBodyEvents() {
+          const switchRoleBtn = document.getElementById('btn-switch-role');
+          if (switchRoleBtn) {
+            switchRoleBtn.addEventListener('click', () => switchLobbyRole(switchRoleBtn.dataset.switchRole));
+          }
+          const mainSlot = document.getElementById('p-main-slot');
+          if (mainSlot) {
+            mainSlot.querySelectorAll('[data-rcmd]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                if (btn.disabled) return;
+                bus.send('client', { type: 'REMOTE_CMD', playerId: profile.playerId, cmd: btn.dataset.rcmd });
+              });
+            });
+          }
           const buzzBtn = document.getElementById('btn-buzz');
           if (buzzBtn && !buzzBtn.disabled) {
             let fired = false;
